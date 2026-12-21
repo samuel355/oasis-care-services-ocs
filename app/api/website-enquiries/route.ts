@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   const services = Array.isArray(body.services) ? body.services.filter((item): item is string => typeof item === "string" && allowedServices.has(item)) : [];
   const otherService = typeof body.otherService === "string" ? body.otherService.trim() : "";
 
-  if (!name || name.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || phone.length > 40 || message.length > 3000 || services.length === 0) {
+  if (!name || name.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || (phone && (!/^\+?[0-9\s().-]+$/.test(phone) || phone.replace(/\D/g, "").length < 7 || phone.length > 25)) || message.length > 3000 || services.length === 0) {
     return NextResponse.json({ error: "Please check your details and choose at least one service." }, { status: 400 });
   }
   if (services.includes("Other") && !otherService) return NextResponse.json({ error: "Please describe the other service you’re looking for." }, { status: 400 });
