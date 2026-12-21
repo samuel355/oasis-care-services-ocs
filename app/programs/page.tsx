@@ -1,0 +1,86 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageHero } from "../components/page-hero";
+import { SiteShell } from "../components/site-shell";
+import { getPageContent } from "../lib/page-content";
+
+export const metadata: Metadata = { title: "Programs" };
+
+const programs = [
+  {
+    number: "01",
+    name: "Personal care",
+    summary: "A little more help with the everyday, delivered with care and respect.",
+    details: "Personal care workers can support your child with hygiene, medication routines, bathing, toileting, dressing, meal preparation, and feeding, shaped around their individual needs.",
+    image: "https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=1000&q=85",
+    alt: "A caregiver sharing a caring moment with a child",
+    tone: "peach",
+    tag: "IN-HOME SUPPORT",
+  },
+  {
+    number: "02",
+    name: "Extraordinary child care",
+    summary: "Care that makes room for the rhythms of family and work.",
+    details: "Flexible child care can support working parents in the home, with scheduling options for early mornings, afternoons, and later evenings.",
+    image: "https://images.unsplash.com/photo-1504159506876-f8338247a14a?auto=format&fit=crop&w=1000&q=85",
+    alt: "A child enjoying a playful activity with a caregiver",
+    tone: "mint",
+    tag: "FLEXIBLE CARE",
+  },
+  {
+    number: "03",
+    name: "Hourly respite",
+    summary: "A chance for kids to enjoy something new and caregivers to catch their breath.",
+    details: "A qualified respite worker can spend time with your child at home or head out together for an enjoyable activity, giving caregivers time for errands, appointments, or a well-earned pause.",
+    image: "https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=1000&q=85",
+    alt: "Children taking part in an engaging activity together",
+    tone: "lilac",
+    tag: "PLAY & CONNECTION",
+  },
+  {
+    number: "04",
+    name: "Community support",
+    summary: "Helping your child take part in the activities they love.",
+    details: "A support worker can accompany your child to registered lessons and recreation, including swimming, soccer, taekwondo, and day camps, helping them stay safe and involved.",
+    image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1000&q=85",
+    alt: "A child exploring an activity with attentive support",
+    tone: "gold",
+    tag: "OUT IN THE COMMUNITY",
+  },
+];
+
+const questions = [
+  ["Who can access these programs?", "Our team coordinates respite and family support for children ages 3–17, based on each family’s needs and available funding."],
+  ["Can support happen at home or in the community?", "Yes. Depending on the program and your family’s needs, support can be arranged at home or during community activities."],
+  ["Can you bill FSCD directly?", "We can discuss direct billing to FSCD and help you understand the options available for your family."],
+];
+
+export default async function ProgramsPage() {
+  const content = await getPageContent("programs");
+  const details = content.content || {};
+  const textPrograms = Array.isArray(details.programsText) ? details.programsText.filter((item): item is string => typeof item === "string").map((item, index) => { const [name, summary, fullDetails] = item.split("|").map(value => value.trim()); return { ...programs[index] || programs[0], name, summary, details: fullDetails }; }).filter(item => item.name && item.summary && item.details) : [];
+  const textQuestions = Array.isArray(details.questionsText) ? details.questionsText.filter((item): item is string => typeof item === "string").map(item => item.split("|").map(value => value.trim())).filter(item => item.length === 2) : [];
+  const configuredPrograms = Array.isArray(details.programs) ? details.programs.map((item, index) => ({ ...programs[index] || programs[0], ...(item && typeof item === "object" ? item : {}) })) as typeof programs : textPrograms.length ? textPrograms : programs;
+  const configuredQuestions = Array.isArray(details.questions) ? details.questions.map(item => { const value = item && typeof item === "object" ? item as Record<string, unknown> : {}; return [String(value.question || ""), String(value.answer || "")] as [string, string]; }) : textQuestions.length ? textQuestions : questions;
+  return <SiteShell>
+    <PageHero eyebrow={content.eyebrow || "Children & families"} title={content.title || <>Care for them.<br /><em>Breathing room for you.</em></>} intro={content.intro || "Flexible, family-centred respite for children ages 3–17. Find the kind of support that makes the day work better for your child and your whole family."} note={typeof details.heroNote === "string" ? details.heroNote : "Serving Edmonton and surrounding communities · Direct billing to FSCD"} />
+
+    <section className="programs-welcome">
+      <div><p className="eyebrow"><span />FOUR WAYS TO FIND YOUR RHYTHM</p><h2>Support can look<br /><em>different every day.</em></h2></div>
+      <p>Oasis Care Services coordinates respite and connects families with qualified workers who plan safe, age-appropriate experiences around each child’s needs and interests.</p>
+    </section>
+
+    <section className="program-showcase" aria-label="Children's support programs">
+      {configuredPrograms.map(program => <article className={`program-feature ${program.tone}`} key={program.number}>
+        <div className="program-feature-image"><img src={program.image} alt={program.alt} /><span className="program-image-index">{program.number} / 04</span><span className="program-image-tag">{program.tag}</span></div>
+        <div className="program-feature-copy"><span className="program-number">{program.number}</span><h3>{program.name}</h3><p className="program-summary">{program.summary}</p><p>{program.details}</p><Link href="/contact" className="text-link">Ask about {program.name.toLowerCase()} <span>→</span></Link></div>
+      </article>)}
+    </section>
+
+    <section className="program-support-band"><div className="program-support-mark">✳</div><div><p className="eyebrow"><span />CONFIDENT, THOUGHTFUL CARE</p><h2>People you can feel good about.</h2><p>Our respite team members complete First Aid & CPR Level C, Child Intervention and Vulnerable Sector checks, and Non-violent Crisis Intervention training.</p></div><Link className="button button-dark" href="/contact">Talk with our team <span>↗</span></Link></section>
+
+    <section className="program-faq"><div className="program-faq-heading"><p className="eyebrow"><span />GOOD TO KNOW</p><h2>A few helpful<br /><em>answers.</em></h2><p>Have another question? Our team is happy to talk it through with you.</p><Link className="text-link" href="/contact">Talk with our team <span>→</span></Link></div><div className="program-faq-list">{configuredQuestions.map(([question,answer], index) => <details key={question} open={index === 0}><summary><span>{question}</span><b aria-hidden="true">+</b></summary><p>{answer}</p></details>)}</div></section>
+
+    <section className="program-end-cta"><p className="eyebrow"><span />LET’S FIND A GOOD FIT</p><h2>Start with a conversation.<br /><em>We’ll take it from there.</em></h2><Link className="button button-light" href="/contact">Ask about children&apos;s support <span>↗</span></Link></section>
+  </SiteShell>;
+}
