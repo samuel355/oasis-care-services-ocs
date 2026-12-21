@@ -12,6 +12,10 @@ export const metadata: Metadata = {
   },
   description:
     "Personalized home care, disability support, group living and children’s respite from Edmonton teams who put people first.",
+  icons: {
+    icon: "/icon.svg",
+    apple: "/apple-icon.svg",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
