@@ -10,7 +10,7 @@ SET
       '/programs'
     ),
     'kidswithoutlimits.ca',
-    'oasiscare.ca'
+    ''
   )::jsonb
 WHERE eyebrow ILIKE '%Kids Without Limits%'
    OR title ILIKE '%Kids Without Limits%'

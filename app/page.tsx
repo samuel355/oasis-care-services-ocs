@@ -12,6 +12,8 @@ const cards = [
 export default async function HomePage() {
   const content = await getPageContent("home");
   const details = content.content || {};
+  const locations = Array.isArray(details.locations) ? details.locations.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item)) : [];
+  const configuredLocations = locations.length ? locations.map(item => String(item.name || "")).filter(Boolean) : ["Beaumont", "Edmonton", "Fort Saskatchewan", "Leduc", "Sherwood Park", "St. Albert"];
   const textCards = Array.isArray(details.cardsText) ? details.cardsText.filter((item): item is string => typeof item === "string").map((item, index) => { const [tag, title, copy, href] = item.split("|").map(value => value.trim()); return { ...cards[index] || cards[0], tag, title, copy, href: href || cards[index]?.href || "/contact" }; }).filter(card => card.tag && card.title && card.copy) : [];
   const configuredCards = Array.isArray(details.cards) ? details.cards.map((item, index) => ({ ...cards[index] || cards[0], ...(item && typeof item === "object" ? item : {}) })) as typeof cards : textCards.length ? textCards : cards;
   const carouselSlides: HomeCarouselSlide[] = Array.isArray(details.heroSlides) ? details.heroSlides.map((item, index) => {
@@ -39,8 +41,8 @@ export default async function HomePage() {
     <section className="marquee"><span>CARE WITH DIGNITY</span><i>✳</i><span>ROOM TO GROW</span><i>✳</i><span>YOUR LIFE, YOUR WAY</span><i>✳</i><span>HERE FOR THE EVERYDAY</span></section>
 
     <section className="coverage-section section-wrap">
-      <div className="coverage-heading"><p className="eyebrow"><span />WHERE WE SERVE</p><h2>Support close to <em>home.</em></h2><p>Our team works with people and families throughout the Edmonton metropolitan region, bringing practical support closer to the places they know.</p></div>
-      <div className="coverage-content"><div className="coverage-map" aria-hidden="true"><span>YEG</span><i /><i /><i /><i /></div><div className="coverage-details"><strong>Edmonton Metropolitan Region</strong><div className="coverage-cities">{["Beaumont", "Edmonton", "Fort Saskatchewan", "Leduc", "Sherwood Park", "St. Albert"].map(city => <span key={city}>{city}</span>)}</div><p>Ask us about availability in your community and the type of support that would be the best fit.</p><Link className="text-link" href="/contact">Check availability <span>→</span></Link></div></div>
+      <div className="coverage-heading"><p className="eyebrow"><span />{typeof details.coverageLabel === "string" ? details.coverageLabel : "WHERE WE SERVE"}</p><h2>{typeof details.coverageTitle === "string" ? details.coverageTitle : <>Support close to <em>home.</em></>}</h2><p>{typeof details.coverageBody === "string" ? details.coverageBody : "Our team works with people and families throughout the Edmonton metropolitan region, bringing practical support closer to the places they know."}</p></div>
+      <div className="coverage-content"><div className="coverage-map" aria-hidden="true"><span>YEG</span><i /><i /><i /><i /></div><div className="coverage-details"><strong>{typeof details.coverageRegion === "string" ? details.coverageRegion : "Edmonton Metropolitan Region"}</strong><div className="coverage-cities">{configuredLocations.map(city => <span key={city}>{city}</span>)}</div><p>Ask us about availability in your community and the type of support that would be the best fit.</p><Link className="text-link" href="/contact">Check availability <span>→</span></Link></div></div>
     </section>
 
     <section className="intro-section section-wrap">

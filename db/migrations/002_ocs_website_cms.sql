@@ -1,3 +1,6 @@
+ALTER TABLE IF EXISTS "alberta".ocs_page_content
+  DROP CONSTRAINT IF EXISTS ocs_page_content_slug_check;
+
 CREATE TABLE IF NOT EXISTS "alberta".ocs_admin_users (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   username text NOT NULL UNIQUE CHECK (char_length(username) BETWEEN 3 AND 80),
@@ -7,7 +10,7 @@ CREATE TABLE IF NOT EXISTS "alberta".ocs_admin_users (
 );
 
 CREATE TABLE IF NOT EXISTS "alberta".ocs_page_content (
-  slug text PRIMARY KEY CHECK (slug IN ('home', 'about', 'services', 'programs', 'resources', 'contact')),
+  slug text PRIMARY KEY,
   eyebrow text NOT NULL DEFAULT '',
   title text NOT NULL DEFAULT '',
   intro text NOT NULL DEFAULT '',

@@ -3,4 +3,4 @@ ALTER TABLE "alberta".ocs_page_content
 
 ALTER TABLE "alberta".ocs_page_content
   ADD CONSTRAINT ocs_page_content_slug_check
-  CHECK (slug IN ('home', 'about', 'services', 'programs', 'resources', 'contact'));
+  CHECK (slug IN ('home', 'about', 'services', 'programs', 'resources', 'careers', 'contact'));
