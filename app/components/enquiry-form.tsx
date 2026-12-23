@@ -63,7 +63,7 @@ export function EnquiryForm() {
     <label className="enquiry-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
     <label htmlFor="name">Your name</label><input id="name" name="name" autoComplete="name" placeholder="How should we address you?" maxLength={120} required />
     <label htmlFor="email">Email address</label><input id="email" type="email" name="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required />
-    <label htmlFor="phone">Phone number <span className="optional-label">Optional</span></label><input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+1 780 289 1187" maxLength={25} pattern="\+?[0-9\s().-]{7,25}" title="Use numbers and phone punctuation only." onChange={event => { event.currentTarget.value = event.currentTarget.value.replace(/[^\d+().\s-]/g, ""); }} />
+    <label htmlFor="phone">Phone number <span className="optional-label">Optional</span></label><input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="e.g. +1 555 555 5555" maxLength={25} pattern="\+?[0-9\s().-]{7,25}" title="Use numbers and phone punctuation only." onChange={event => { event.currentTarget.value = event.currentTarget.value.replace(/[^\d+().\s-]/g, ""); }} />
     <fieldset className="service-fieldset">
       <legend>Which services are you interested in?</legend>
       <p>Select all that feel relevant. We can help you work out the details.</p>
