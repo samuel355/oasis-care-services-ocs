@@ -6,8 +6,7 @@ export function Footer() {
       <div className="footer-top">
         <div className="footer-brand-block">
           <Link className="brand brand-footer" href="/">
-            <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
-            <span className="brand-name">OASIS <small>CARE SERVICES</small></span>
+            <img className="brand-logo" src="/brand/oasis-full.png" alt="Oasis Care Services" />
           </Link>
           <p>Care that makes room for life.</p>
         </div>
