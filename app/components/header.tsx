@@ -20,7 +20,10 @@ export function Header() {
     <header className="topbar">
       <div className="nav-wrap">
         <Link className="brand" href="/" aria-label="Oasis Care Services home" onClick={() => setOpen(false)}>
-          <img className="brand-logo" src="/brand/oasis-full.png" alt="Oasis Care Services" />
+          <picture className="brand-logo-wrap">
+            <source media="(max-width: 720px)" srcSet="/brand/oasis-logo-s.png" />
+            <img className="brand-logo" src="/brand/oasis-full.png" alt="Oasis Care Services" />
+          </picture>
         </Link>
         <nav className={`nav-links${open ? " is-open" : ""}`} id="main-navigation" aria-label="Main navigation">
           {links.map(([label, href]) => <Link className={pathname === href ? "is-active" : undefined} aria-current={pathname === href ? "page" : undefined} key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
