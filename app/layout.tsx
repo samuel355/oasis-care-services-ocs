@@ -27,9 +27,9 @@ export const metadata: Metadata = {
     images: ["/brand/oasis-full.png"],
   },
   icons: {
-    icon: "/brand/oasis-logo-s.png",
-    shortcut: "/brand/oasis-logo-s.png",
-    apple: "/brand/oasis-logo-s.png",
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "652x710" }],
+    shortcut: [{ url: "/icon.png", type: "image/png", sizes: "652x710" }],
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "652x710" }],
   },
 };
 
