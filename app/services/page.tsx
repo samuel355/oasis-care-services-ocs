@@ -15,6 +15,7 @@ const services = [
   ["06", "Group living & 24/7 respite", "Structured, welcoming homes for people who need daily living assistance, including disability, mental health, trauma, and complex support needs."],
   ["07", "Transition homes & family reunification", "Temporary housing and coordinated services for families moving from unstable circumstances toward a more secure home and working toward reunification."],
   ["08", "Travel care aide", "A care aide can accompany someone on local or out-of-province trips, helping make travel safer and more comfortable."],
+  ["09", "Coordinated transportation", "When transportation is a barrier, we can help coordinate safe travel to care, appointments, community programs, and other essential destinations."],
 ];
 
 const additionalServices = [

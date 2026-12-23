@@ -8,7 +8,8 @@ const serviceChoices = [
   "Group living or 24/7 respite",
   "Transition homes or family support",
   "Children’s respite or child care",
-  "Community support or transportation",
+  "Coordinated transportation",
+  "Community support",
   "Social work or funding guidance",
   "Other",
 ];
