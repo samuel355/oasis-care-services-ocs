@@ -22,7 +22,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:47px;padding:0 19px;border-radius:5px;font-size:15px;font-weight:700;transition:transform .18s ease,background .18s ease}
 .nav-cta{border:1px solid #b7c1b5}.nav-cta span,.button span{color:var(--orange);font-size:17px}.nav-cta:hover,.button:hover{transform:translateY(-2px)}
 .nav-mobile-contact,.menu-toggle{display:none}
-.home-hero{position:relative;width:min(1320px,calc(100% - 88px));min-height:635px;margin:0 auto;padding:60px 0 67px;display:grid;grid-template-columns:1fr .94fr;align-items:center;gap:6.5%}
+.home-hero{position:relative;width:min(1180px,calc(100% - 88px));min-height:635px;margin:0 auto;padding:60px 0 67px;display:grid;grid-template-columns:1fr .94fr;align-items:center;gap:6.5%}
 .hero-copy{position:relative;z-index:2;padding-bottom:10px}
 .eyebrow{display:flex;align-items:center;gap:9px;margin:0;color:#78877e;font-size:15px;font-weight:700;letter-spacing:.15em}
 .eyebrow>span{width:7px;height:7px;border-radius:50%;background:var(--orange)}
