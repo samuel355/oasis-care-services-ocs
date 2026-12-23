@@ -38,7 +38,7 @@ main { animation: rise-in .55s cubic-bezier(.2,.7,.2,1) both; }
 .brand { animation: rise-in .55s .04s cubic-bezier(.2,.7,.2,1) both; }
 .nav-links > a, .nav-cta { transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
 .nav-links > a:hover { transform: translateY(-2px); }
-.nav-cta:hover { border-color: var(--green-dark); background: #e5f7fc; }
+.nav-cta:hover { border-color: var(--green-dark); background: #edf2e8; }
 
 .home-hero .hero-copy > .eyebrow { animation: rise-in .6s .08s ease both; }
 .home-hero .hero-copy h1 { animation: rise-in .72s .16s cubic-bezier(.2,.7,.2,1) both; }
