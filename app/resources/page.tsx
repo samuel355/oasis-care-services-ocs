@@ -11,8 +11,8 @@ export default async function ResourcesPage() {
   const details = content.content || {};
   const textLinks = Array.isArray(details.linksText) ? details.linksText.filter((item): item is string => typeof item === "string").map(item => item.split("|").map(value => value.trim())).filter(item => item.length === 4) : [];
   const links = Array.isArray(details.links) ? details.links.map(item => { const value = item && typeof item === "object" ? item as Record<string, unknown> : {}; return [String(value.href || ""), String(value.label || ""), String(value.title || ""), String(value.copy || "")]; }) : textLinks.length ? textLinks : [
-    ["https://www.alberta.ca/fscd", "FAMILY SUPPORT", "Family Support for Children with Disabilities", "Learn about FSCD services and family supports in Alberta."],
-    ["https://www.alberta.ca/pdd", "ADULT SUPPORT", "Persons with Developmental Disabilities", "Find information about Alberta’s PDD program."],
+    ["/contact", "FAMILY SUPPORT", "Family Support for Children with Disabilities", "Talk with our team about family supports, funding, and the questions to ask next."],
+    ["/contact", "ADULT SUPPORT", "Persons with Developmental Disabilities", "Connect with our team to discuss PDD-related support and service planning."],
     ["/programs", "CHILDREN’S RESPITE", "Children’s support programs", "Explore care options for children ages 3–17."],
   ];
   return <SiteShell><PageHero eyebrow={content.eyebrow || "A place to begin"} title={content.title || <>A few helpful<br /><em>next steps.</em></>} intro={content.intro || "Choosing care can bring up a lot of questions. We’ll help make the conversation clear and the next step manageable."} />

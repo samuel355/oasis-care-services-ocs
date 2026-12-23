@@ -28,7 +28,7 @@ const pool = new Pool({
   max: 1,
 });
 try {
-  for (const filename of ["001_ocs_website_enquiries.sql", "002_ocs_website_cms.sql", "003_ocs_page_content_details.sql", "004_ocs_page_content_seed.sql", "005_ocs_page_content_status.sql", "006_ocs_media_revisions.sql", "007_ocs_remove_reference_branding.sql", "008_ocs_update_contact_phone.sql", "009_ocs_update_contact_email.sql", "010_ocs_expand_source_content.sql", "011_ocs_crud_content_defaults.sql"]) {
+  for (const filename of ["001_ocs_website_enquiries.sql", "002_ocs_website_cms.sql", "003_ocs_page_content_details.sql", "004_ocs_page_content_seed.sql", "005_ocs_page_content_status.sql", "006_ocs_media_revisions.sql", "007_ocs_remove_reference_branding.sql", "008_ocs_update_contact_phone.sql", "009_ocs_update_contact_email.sql", "010_ocs_expand_source_content.sql", "011_ocs_crud_content_defaults.sql", "012_ocs_remove_unverified_external_links.sql"]) {
     const migration = (await readFile(new URL(`../db/migrations/${filename}`, import.meta.url), "utf8")).replaceAll("{{OCS_SCHEMA}}", schema);
     await pool.query(migration);
     process.stdout.write(`Applied ${filename}.\n`);

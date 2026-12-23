@@ -35,7 +35,7 @@ VALUES
     'featureLabel', 'START WITH A CONVERSATION',
     'featureTitle', 'Not sure where to begin?',
     'featureBody', 'That’s completely okay. Tell us a little about what’s happening and we’ll help point you toward the support that could fit.',
-    'linksText', jsonb_build_array('https://www.alberta.ca/fscd | FAMILY SUPPORT | Family Support for Children with Disabilities | Learn about FSCD services and family supports in Alberta.', 'https://www.alberta.ca/pdd | ADULT SUPPORT | Persons with Developmental Disabilities | Find information about Alberta’s PDD program.', 'https://kidswithoutlimits.ca/programs/ | CHILDREN’S RESPITE | Kids Without Limits programs | Explore care options for children ages 3–17.')
+    'linksText', jsonb_build_array('/contact | FAMILY SUPPORT | Family Support for Children with Disabilities | Talk with our team about family supports, funding, and the questions to ask next.', '/contact | ADULT SUPPORT | Persons with Developmental Disabilities | Connect with our team to discuss PDD-related support and service planning.', '/programs | CHILDREN AND FAMILIES | Children’s support programs | Explore respite, child care, and community support options.')
   )),
   ('contact', 'We’re listening', 'Let’s find your next right step.', 'Tell us what kind of support you’re looking for. A real person from our Edmonton team will help you explore what could work.', jsonb_build_object(
     'contactLabel', 'REACH OUT DIRECTLY',

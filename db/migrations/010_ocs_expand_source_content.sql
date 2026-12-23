@@ -67,7 +67,7 @@ UPDATE "{{OCS_SCHEMA}}".ocs_page_content
 SET
   content = jsonb_set(
     jsonb_set(content, '{linksText}',
-      '["https://www.alberta.ca/fscd | FAMILY SUPPORT | Family Support for Children with Disabilities | Learn about FSCD services and family supports in Alberta.", "https://www.alberta.ca/pdd | ADULT SUPPORT | Persons with Developmental Disabilities | Find information about Alberta’s PDD program.", "/programs | CHILDREN AND FAMILIES | Children’s support programs | Explore respite, child care, and community support options.", "/careers | WORK WITH US | Careers at Oasis Care Services | Explore current opportunities with our care and support team."]'::jsonb
+      '["/contact | FAMILY SUPPORT | Family Support for Children with Disabilities | Talk with our team about family supports, funding, and the questions to ask next.", "/contact | ADULT SUPPORT | Persons with Developmental Disabilities | Connect with our team to discuss PDD-related support and service planning.", "/programs | CHILDREN AND FAMILIES | Children’s support programs | Explore respite, child care, and community support options.", "/careers | WORK WITH US | Careers at Oasis Care Services | Explore current opportunities with our care and support team."]'::jsonb
     ),
     '{featureBody}',
     '"Choosing care can bring up a lot of questions. Tell us what is happening, and we will help you understand the services, funding conversations, and next steps that may fit."'
