@@ -10,7 +10,7 @@ export function Footer() {
           </Link>
           <p>Care that makes room for life.</p>
         </div>
-        <div className="footer-column"><strong>Explore</strong><Link href="/about">Our story</Link><Link href="/services">Services</Link><Link href="/programs">Programs</Link></div>
+        <div className="footer-column"><strong>Explore</strong><Link href="/about">Our story</Link><Link href="/services">Services</Link><Link href="/programs">Programs</Link><Link href="/careers">Careers</Link></div>
         <div className="footer-column"><strong>Connect</strong><Link href="/resources">Resources</Link><Link href="/contact">Contact</Link><Link href="/programs">Children&apos;s support</Link><Link href="/admin">Admin dashboard</Link><a href="https://liv-oasis.vercel.app/" target="_blank" rel="noreferrer">LIV-Oasis Portal ↗</a></div>
         <div className="footer-contact"><strong>Edmonton, Alberta</strong><a href="tel:+17802891187">+1 780 289 1187</a><a href="mailto:info@oasiscareservices.ca">info@oasiscareservices.ca</a><small>Monday–Friday · 9:00 am–5:00 pm</small></div>
       </div>

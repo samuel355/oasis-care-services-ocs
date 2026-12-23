@@ -9,7 +9,7 @@ type Media = { id: string; filename: string; public_url: string; alt_text: strin
 type Section = "overview" | "pages" | "media" | "users" | "enquiries" | "security";
 type ApiData = { user?: User | null; content?: Content; enquiries?: Enquiry[]; users?: User[]; error?: string; [key: string]: unknown };
 
-const pages = [["home", "Home"], ["about", "About"], ["services", "Care & support"], ["programs", "Programs"], ["resources", "Resources"], ["contact", "Contact"]];
+const pages = [["home", "Home"], ["about", "About"], ["services", "Care & support"], ["programs", "Programs"], ["resources", "Resources"], ["careers", "Careers"], ["contact", "Contact"]];
 const blank: Content = { eyebrow: "", title: "", intro: "", content: {}, status: "published" };
 const pageLabels = Object.fromEntries(pages);
 

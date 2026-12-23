@@ -17,6 +17,13 @@ const services = [
   ["08", "Travel care aide", "A care aide can accompany someone on local or out-of-province trips, helping make travel safer and more comfortable."],
 ];
 
+const additionalServices = [
+  ["Appointment support", "Help coordinating and attending medical, community, and family appointments."],
+  ["Respite and overnight care", "Short-term and overnight options that give caregivers time to rest while their loved one remains supported."],
+  ["Palliative support", "Comfort-focused care delivered alongside the client’s family and health professionals."],
+  ["Pet and home support", "Practical help with small household routines and pet care when health or mobility makes them difficult."],
+];
+
 export default async function ServicesPage() {
   const content = await getPageContent("services");
   const details = content.content || {};
@@ -27,6 +34,8 @@ export default async function ServicesPage() {
   const fundingBody = typeof details.fundingBody === "string" ? details.fundingBody : "Oasis Care Services is an approved Alberta Blue Cross provider for client-directed home care invoicing. Depending on eligibility, support may also be arranged through self-managed care, WCB, Veterans Affairs, insurance, or private funding.";
   return <SiteShell><PageHero eyebrow={content.eyebrow || "Care & support"} title={content.title || <>Made for your life.<br /><em>Not the other way round.</em></>} intro={content.intro || "From a few hours of practical help to steady daily support, we tailor care around the person, their home, and what matters most."} />
     <section className="service-list-wrap"><div className="service-list-intro"><p className="eyebrow"><span />{typeof details.introLabel === "string" ? details.introLabel : "PERSONAL, PRACTICAL, FLEXIBLE"}</p><h2>{typeof details.introTitle === "string" ? details.introTitle : <>Support that fits<br />your <em>everyday.</em></>}</h2><p>{serviceIntro}</p><Link className="button button-dark" href="/contact">Talk with our team <span>↗</span></Link></div><div className="service-list">{configuredServices.map(([num,title,copy])=><article key={num}><span className="service-number">{num}</span><div><h3>{title}</h3><p>{copy}</p></div><Link href="/contact" aria-label={`Ask about ${title}`}>↗</Link></article>)}</div></section>
+    <section className="additional-services section-wrap"><div className="additional-services-heading"><p className="eyebrow"><span />MORE WAYS WE CAN HELP</p><h2>Small details can make<br /><em>a big difference.</em></h2></div><div className="additional-services-grid">{additionalServices.map(([title, copy]) => <article key={title}><span>✳</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
     <section className="funding-strip"><div><p className="eyebrow"><span />SUPPORT WITH THE DETAILS</p><h2>{fundingTitle}</h2></div><p>{fundingBody}</p><Link className="text-link" href="/contact">Ask about funding <span>→</span></Link></section>
+    <section className="funding-details section-wrap"><div><p className="eyebrow"><span />WAYS TO ARRANGE CARE</p><h2>Funding should feel<br /><em>understandable.</em></h2></div><div className="funding-columns"><article><h3>Public and program funding</h3><p>Depending on eligibility, care may be arranged through client-directed home care, self-managed care, WCB, Veterans Affairs, Alberta Blue Cross, or other approved programs.</p></article><article><h3>Private or family funded</h3><p>Families can arrange services directly using common payment methods. We can talk through a practical plan, including options for people living on a fixed income.</p></article><article><h3>Insurance and partners</h3><p>We work with applicable disability and long-term-care insurance plans, retirement communities, group homes, subcontractors, and injury-law partners.</p></article></div></section>
   </SiteShell>;
 }

@@ -55,6 +55,15 @@ const questions = [
   ["Can you bill FSCD directly?", "We can discuss direct billing to FSCD and help you understand the options available for your family."],
 ];
 
+const groupPrograms = [
+  ["Group living", "Structured residential support for people who benefit from shared living, consistent routines, and help with daily life."],
+  ["24/7 respite beds", "Short-term overnight support that gives caregivers a reliable break while maintaining comfort, safety, and continuity."],
+  ["Transition homes", "Time-limited housing and support for people moving from unstable circumstances toward a more secure long-term arrangement."],
+  ["Family reunification", "Practical, coordinated support that helps families strengthen relationships and work toward a safe return home."],
+  ["Community outreach", "Professional workers who connect clients with resources, advocacy, crisis support, and community-based services."],
+  ["Supportive roommate", "Shared living with practical or emotional support such as meal preparation, reminders, light housekeeping, and outings."],
+];
+
 export default async function ProgramsPage() {
   const content = await getPageContent("programs");
   const details = content.content || {};
@@ -76,6 +85,10 @@ export default async function ProgramsPage() {
         <div className="program-feature-copy"><span className="program-number">{program.number}</span><h3>{program.name}</h3><p className="program-summary">{program.summary}</p><p>{program.details}</p><Link href="/contact" className="text-link">Ask about {program.name.toLowerCase()} <span>→</span></Link></div>
       </article>)}
     </section>
+
+    <section className="group-programs section-wrap"><div className="group-programs-heading"><p className="eyebrow"><span />GROUP AND COMMUNITY PROGRAMS</p><h2>Support beyond<br /><em>the front door.</em></h2><p>Our wider programs support adults, youth, and families who need a stable place to live, reconnect, or take their next step.</p></div><div className="group-program-grid">{groupPrograms.map(([title, copy], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
+
+    <section className="care-process-band"><div><p className="eyebrow"><span />GROUP CARE, STEP BY STEP</p><h2>A clear beginning<br /><em>for every placement.</em></h2></div><ol><li><b>01</b><span><strong>Meet and understand</strong>We speak with the client, family, guardians, and the people already involved in their support.</span></li><li><b>02</b><span><strong>Plan the admission</strong>We review needs, expectations, policies, and the information required before services begin.</span></li><li><b>03</b><span><strong>Welcome and settle in</strong>Clients receive an orientation, a tour, practical information, and access to support when it is needed.</span></li><li><b>04</b><span><strong>Build the next plan</strong>We work together on goals, routines, and a support plan that can change as circumstances change.</span></li></ol></section>
 
     <section className="program-support-band"><div className="program-support-mark">✳</div><div><p className="eyebrow"><span />CONFIDENT, THOUGHTFUL CARE</p><h2>People you can feel good about.</h2><p>Our respite team members complete First Aid & CPR Level C, Child Intervention and Vulnerable Sector checks, and Non-violent Crisis Intervention training.</p></div><Link className="button button-dark" href="/contact">Talk with our team <span>↗</span></Link></section>
 

@@ -10,6 +10,7 @@ const links = [
   ["Care & support", "/services"],
   ["Programs", "/programs"],
   ["Resources", "/resources"],
+  ["Careers", "/careers"],
 ] as const;
 
 export function Header() {
