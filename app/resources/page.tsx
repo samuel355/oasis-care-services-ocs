@@ -15,8 +15,14 @@ export default async function ResourcesPage() {
     ["/contact", "ADULT SUPPORT", "Persons with Developmental Disabilities", "Connect with our team to discuss PDD-related support and service planning."],
     ["/programs", "CHILDREN’S RESPITE", "Children’s support programs", "Explore care options for children ages 3–17."],
   ];
+  const audiences = Array.isArray(details.audiences) ? details.audiences.map(item => { const value = item && typeof item === "object" ? item as Record<string, unknown> : {}; return [String(value.href || "/contact"), String(value.label || ""), String(value.title || ""), String(value.copy || "")]; }) : [
+    ["/contact", "FOR FAMILIES", "Planning care for someone you love", "A practical place to start when you are comparing options, arranging respite, or supporting a changing need."],
+    ["/contact", "FOR PROFESSIONALS", "Make a referral conversation", "Share the context you have and we will help clarify possible next steps, information, and availability."],
+    ["/services", "BEFORE YOU REACH OUT", "Explore the support areas", "Review our services and transportation support before starting an enquiry."]
+  ];
   return <SiteShell><PageHero eyebrow={content.eyebrow || "A place to begin"} title={content.title || <>A few helpful<br /><em>next steps.</em></>} intro={content.intro || "Choosing care can bring up a lot of questions. We’ll help make the conversation clear and the next step manageable."} />
     <section className="resource-page-grid"><article className="resource-feature-card"><p className="eyebrow"><span />{typeof details.featureLabel === "string" ? details.featureLabel : "START WITH A CONVERSATION"}</p><h2>{typeof details.featureTitle === "string" ? details.featureTitle : "Not sure where to begin?"}</h2><p>{typeof details.featureBody === "string" ? details.featureBody : "That’s completely okay. Tell us a little about what’s happening and we’ll help point you toward the support that could fit."}</p><Link className="button button-dark" href="/contact">Contact our team <span>↗</span></Link></article><div className="resource-links">{links.map(([href, label, title, copy]) => <a key={href} href={href} target="_blank" rel="noreferrer"><span>{label}</span><strong>{title}</strong><small>{copy}</small><b>↗</b></a>)}</div></section>
+    <section className="resource-audiences section-wrap"><div><p className="eyebrow"><span />A RESOURCE HUB FOR REAL LIFE</p><h2>Helpful by design.<br /><em>Human by nature.</em></h2></div><div className="resource-audience-grid">{audiences.map(([href, label, title, copy]) => <Link href={href} key={title}><span>{label}</span><strong>{title}</strong><p>{copy}</p><b>Explore ↗</b></Link>)}</div></section>
     <section className="resource-note"><span>✳</span><p><strong>Every family’s situation is unique.</strong><br />We can help you understand which questions to ask and what information may be useful to have on hand.</p></section>
   </SiteShell>;
 }

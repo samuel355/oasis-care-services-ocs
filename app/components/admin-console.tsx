@@ -284,6 +284,9 @@ export function AdminConsole() {
       <DetailField label="Children’s section description" value={stringValue(details, "kidsBody")} onChange={value => setDetail("kidsBody", value)} multiline />
       <ListEditor label="Children’s section bullet points" values={stringList(details, "kidsBullets")} onChange={values => setDetail("kidsBullets", values)} placeholder="Bullet point" />
       <CollectionEditor label="Homepage cards" items={recordList(details, "cards")} fields={[{ key: "tag", label: "Card label" }, { key: "title", label: "Card title" }, { key: "copy", label: "Card description", multiline: true }, { key: "href", label: "Link" }]} onChange={items => setDetail("cards", items)} />
+      <DetailField label="Trust section description" value={stringValue(details, "impactNote")} onChange={value => setDetail("impactNote", value)} multiline />
+      <CollectionEditor label="Support pathways" items={recordList(details, "supportPathways")} fields={[{ key: "label", label: "Audience label" }, { key: "title", label: "Pathway title" }, { key: "copy", label: "Description", multiline: true }, { key: "href", label: "Link" }]} onChange={items => setDetail("supportPathways", items)} />
+      <CollectionEditor label="Trust and quality points" items={recordList(details, "trustPoints")} fields={[{ key: "title", label: "Point title" }, { key: "copy", label: "Description", multiline: true }]} onChange={items => setDetail("trustPoints", items)} />
     </div>;
     if (slug === "about") return <div className="detail-form-grid">
       <DetailField label="Story label" value={stringValue(details, "storyLabel")} onChange={value => setDetail("storyLabel", value)} />
@@ -316,6 +319,7 @@ export function AdminConsole() {
       <DetailField label="Feature heading" value={stringValue(details, "featureTitle")} onChange={value => setDetail("featureTitle", value)} />
       <DetailField label="Feature description" value={stringValue(details, "featureBody")} onChange={value => setDetail("featureBody", value)} multiline />
       <CollectionEditor label="Resource links" items={recordList(details, "links")} fields={[{ key: "href", label: "Website URL" }, { key: "label", label: "Category label" }, { key: "title", label: "Resource title" }, { key: "copy", label: "Description", multiline: true }]} onChange={items => setDetail("links", items)} />
+      <CollectionEditor label="Resource audiences" items={recordList(details, "audiences")} fields={[{ key: "label", label: "Audience label" }, { key: "title", label: "Audience title" }, { key: "copy", label: "Description", multiline: true }, { key: "href", label: "Link" }]} onChange={items => setDetail("audiences", items)} />
     </div>;
     if (slug === "careers") return <div className="detail-form-grid">
       <DetailField label="Intro heading" value={stringValue(details, "introTitle")} onChange={value => setDetail("introTitle", value)} />

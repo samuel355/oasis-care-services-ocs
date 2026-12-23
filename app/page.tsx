@@ -9,6 +9,19 @@ const cards = [
   { no: "03", tag: "DISABILITY SUPPORT", title: "More choice in every day.", copy: "Group living, transition homes, and steady disability support that honour each person’s goals and pace.", href: "/services", art: "art-choice" },
 ];
 
+const supportPathways = [
+  { label: "FOR INDIVIDUALS", title: "Daily life and independence", copy: "Practical help, health support, transportation, and companionship shaped around the routines that matter to you.", href: "/services" },
+  { label: "FOR FAMILIES", title: "More breathing room", copy: "Respite, children’s support, and coordinated care that helps families feel steadier through changing seasons.", href: "/programs" },
+  { label: "FOR REFERRERS", title: "A thoughtful next step", copy: "A clear conversation about needs, goals, funding, and the supports that may be appropriate.", href: "/contact" },
+];
+
+const trustPoints = [
+  { title: "Person-centred planning", copy: "Support begins with listening to the person, their family, and the people already involved." },
+  { title: "Qualified, supported teams", copy: "We value training, accountability, respectful communication, and ongoing learning." },
+  { title: "Clear next steps", copy: "We explain options, availability, and funding conversations in plain language." },
+  { title: "Care that can adapt", copy: "Plans can change as goals, routines, and circumstances change." },
+];
+
 export default async function HomePage() {
   const content = await getPageContent("home");
   const details = content.content || {};
@@ -16,6 +29,8 @@ export default async function HomePage() {
   const configuredLocations = locations.length ? locations.map(item => String(item.name || "")).filter(Boolean) : ["Beaumont", "Edmonton", "Fort Saskatchewan", "Leduc", "Sherwood Park", "St. Albert"];
   const textCards = Array.isArray(details.cardsText) ? details.cardsText.filter((item): item is string => typeof item === "string").map((item, index) => { const [tag, title, copy, href] = item.split("|").map(value => value.trim()); return { ...cards[index] || cards[0], tag, title, copy, href: href || cards[index]?.href || "/contact" }; }).filter(card => card.tag && card.title && card.copy) : [];
   const configuredCards = Array.isArray(details.cards) ? details.cards.map((item, index) => ({ ...cards[index] || cards[0], ...(item && typeof item === "object" ? item : {}) })) as typeof cards : textCards.length ? textCards : cards;
+  const configuredPathways = Array.isArray(details.supportPathways) ? details.supportPathways.map((item, index) => ({ ...supportPathways[index] || supportPathways[0], ...(item && typeof item === "object" ? item : {}) })) as typeof supportPathways : supportPathways;
+  const configuredTrustPoints = Array.isArray(details.trustPoints) ? details.trustPoints.map((item, index) => ({ ...trustPoints[index] || trustPoints[0], ...(item && typeof item === "object" ? item : {}) })) as typeof trustPoints : trustPoints;
   const carouselSlides: HomeCarouselSlide[] = Array.isArray(details.heroSlides) ? details.heroSlides.map((item, index) => {
     const slide = item && typeof item === "object" ? item as Record<string, unknown> : {};
     return { image: String(slide.image || ""), alt: String(slide.alt || "Oasis Care Services"), label: String(slide.label || `PEOPLE FIRST ${index + 1}`), caption: String(slide.caption || "Good days, in your own way.") };
@@ -54,6 +69,10 @@ export default async function HomePage() {
       <div className="section-wrap offer-head"><div><p className="eyebrow"><span />{typeof details.offerLabel === "string" ? details.offerLabel : "WAYS WE CAN HELP"}</p><h2>{typeof details.offerTitle === "string" ? details.offerTitle : <>Support for the<br /><em>whole picture.</em></>}</h2></div><p>{typeof details.offerBody === "string" ? details.offerBody : "Every family’s story is different. Our services meet you where you are and can shift as life changes."}</p></div>
       <div className="offer-grid">{configuredCards.map(card => <article className={`offer-card ${card.art}`} key={card.no}><div className="offer-card-top"><span>{card.no}</span><span>↗</span></div><div className="offer-card-art" aria-hidden="true"><b /><i /><span /></div><p className="card-tag">{card.tag}</p><h3>{card.title}</h3><p>{card.copy}</p><Link href={card.href}>See how we help <span>↗</span></Link></article>)}</div>
     </section>
+
+    <section className="pathways-section section-wrap"><div className="pathways-heading"><p className="eyebrow"><span />A CLEARER WAY IN</p><h2>Start with the support<br /><em>that fits your role.</em></h2><p>Whether you are looking for yourself, supporting someone you love, or making a referral, we can help make the next conversation easier.</p></div><div className="pathways-grid">{configuredPathways.map(pathway => <Link className="pathway-card" href={String(pathway.href || "/contact")} key={String(pathway.title)}><span>{String(pathway.label)}</span><h3>{String(pathway.title)}</h3><p>{String(pathway.copy)}</p><b>Explore the next step ↗</b></Link>)}</div></section>
+
+    <section className="trust-section"><div className="section-wrap"><div className="trust-heading"><p className="eyebrow"><span />WHAT YOU CAN EXPECT</p><h2>Good support should feel <em>clear.</em></h2><p>{typeof details.impactNote === "string" ? details.impactNote : "We focus on thoughtful relationships, clear communication, and practical support that respects each person’s choices."}</p></div><div className="trust-grid">{configuredTrustPoints.map((point, index) => <article key={String(point.title)}><b>{String(index + 1).padStart(2, "0")}</b><h3>{String(point.title)}</h3><p>{String(point.copy)}</p></article>)}</div></div></section>
 
     <section className="kids-feature"><div className="kids-photo"><span className="photo-label">LITTLE MOMENTS, BIG MEANING</span><div className="kids-stamp">CHILDREN<br /><span>WITH</span><br />POSSIBILITY</div></div><div className="kids-copy"><p className="eyebrow"><span />CHILDREN &amp; FAMILIES</p><h2>{typeof details.kidsTitle === "string" ? details.kidsTitle : <>More breathing room for <em>everyone.</em></>}</h2><p>{typeof details.kidsBody === "string" ? details.kidsBody : "Oasis Care Services provides children’s respite and family support for ages 3–17, connecting each family with a qualified worker who plans enjoyable, age-appropriate activities around the child’s interests and needs."}</p><ul>{(Array.isArray(details.kidsBullets) ? details.kidsBullets : ["In-home personal care & hourly respite", "Flexible child care for working families", "Support at lessons, camps & outings"]).filter((item): item is string => typeof item === "string").map(item => <li key={item}>{item}</li>)}</ul><p className="billing-pill"><span>✓</span> Approved FSCD provider · direct billing available</p><Link className="button button-coral" href="/programs">Explore children&apos;s support <span>↗</span></Link></div></section>
 

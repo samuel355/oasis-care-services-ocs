@@ -16,6 +16,7 @@ const serviceChoices = [
 
 export function EnquiryForm() {
   const [selected, setSelected] = useState<string[]>([]);
+  const [supportFor, setSupportFor] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -43,8 +44,8 @@ export function EnquiryForm() {
           email: data.get("email"),
           phone: data.get("phone"),
           services: selected,
+          message: `${supportFor ? `Support requested for: ${supportFor}\n\n` : ""}${data.get("message") || ""}`,
           otherService: data.get("otherService"),
-          message: data.get("message"),
           website: data.get("website"),
         }),
       });
@@ -52,6 +53,7 @@ export function EnquiryForm() {
       if (!response.ok) throw new Error(result.error || "We couldn’t send your enquiry. Please try again.");
       form.reset();
       setSelected([]);
+      setSupportFor("");
       setState("sent");
     } catch (issue) {
       setState("error");
@@ -64,6 +66,7 @@ export function EnquiryForm() {
     <label htmlFor="name">Your name</label><input id="name" name="name" autoComplete="name" placeholder="How should we address you?" maxLength={120} required />
     <label htmlFor="email">Email address</label><input id="email" type="email" name="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required />
     <label htmlFor="phone">Phone number <span className="optional-label">Optional</span></label><input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="e.g. +1 555 555 5555" maxLength={25} pattern="\+?[0-9\s().-]{7,25}" title="Use numbers and phone punctuation only." onChange={event => { event.currentTarget.value = event.currentTarget.value.replace(/[^\d+().\s-]/g, ""); }} />
+    <label htmlFor="supportFor">Who is support for?</label><select id="supportFor" name="supportFor" value={supportFor} onChange={event => setSupportFor(event.target.value)} required><option value="">Choose one</option><option>Myself</option><option>A family member or loved one</option><option>A child or young person</option><option>A client I support professionally</option><option>Someone else</option></select>
     <fieldset className="service-fieldset">
       <legend>Which services are you interested in?</legend>
       <p>Select all that feel relevant. We can help you work out the details.</p>
