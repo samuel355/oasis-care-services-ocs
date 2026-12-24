@@ -6,7 +6,7 @@ import { getPageContent } from "./lib/page-content";
 const cards = [
   { no: "01", tag: "HOME & COMMUNITY", title: "A little help. A lot more living.", copy: "Personal care, nursing, medication help, companionship, and transportation, planned around everyday life.", href: "/services", art: "art-home" },
   { no: "02", tag: "CHILDREN & FAMILIES", title: "Room for kids to be kids.", copy: "Individualized respite for children ages 3–17, with trained workers, playful activities, and community outings.", href: "/programs", art: "art-kids" },
-  { no: "03", tag: "DISABILITY SUPPORT", title: "More choice in every day.", copy: "Group living, transition homes, and steady disability support that honour each person’s goals and pace.", href: "/services", art: "art-choice" },
+  { no: "03", tag: "DISABILITY SUPPORT", title: "More choice in every day.", copy: "Group living, youth transition homes, and steady disability support that honour each person’s goals and pace.", href: "/services", art: "art-choice" },
 ];
 
 const supportPathways = [

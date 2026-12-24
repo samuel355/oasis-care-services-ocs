@@ -58,7 +58,7 @@ const questions = [
 const groupPrograms = [
   ["Group living", "Structured residential support for people who benefit from shared living, consistent routines, and help with daily life."],
   ["24/7 respite beds", "Short-term overnight support that gives caregivers a reliable break while maintaining comfort, safety, and continuity."],
-  ["Transition homes", "Time-limited housing and support for people moving from unstable circumstances toward a more secure long-term arrangement."],
+  ["Post-majority transition homes", "Supported residential living for young adults 18 and older who are building life skills, confidence, and greater independence."],
   ["Family reunification", "Practical, coordinated support that helps families strengthen relationships and work toward a safe return home."],
   ["Community outreach", "Professional workers who connect clients with resources, advocacy, crisis support, and community-based services."],
   ["Supportive roommate", "Shared living with practical or emotional support such as meal preparation, reminders, light housekeeping, and outings."],
@@ -72,14 +72,14 @@ export default async function ProgramsPage() {
   const configuredPrograms = Array.isArray(details.programs) ? details.programs.map((item, index) => ({ ...programs[index] || programs[0], ...(item && typeof item === "object" ? item : {}) })) as typeof programs : textPrograms.length ? textPrograms : programs;
   const configuredQuestions = Array.isArray(details.questions) ? details.questions.map(item => { const value = item && typeof item === "object" ? item as Record<string, unknown> : {}; return [String(value.question || ""), String(value.answer || "")] as [string, string]; }) : textQuestions.length ? textQuestions : questions;
   const configuredGroupPrograms = Array.isArray(details.groupPrograms) ? details.groupPrograms.map(item => { const value = item && typeof item === "object" ? item as Record<string, unknown> : {}; return [String(value.title || ""), String(value.copy || "")] as [string, string]; }).filter(item => item[0] && item[1]) : groupPrograms;
-  const defaultCareSteps = [["01", "Meet and understand", "We speak with the client, family, guardians, and the people already involved in their support."], ["02", "Plan the admission", "We review needs, expectations, policies, and the information required before services begin."], ["03", "Welcome and settle in", "Clients receive an orientation, a tour, practical information, and access to support when it is needed."], ["04", "Build the next plan", "We work together on goals, routines, and a support plan that can change as circumstances change."]];
+  const defaultCareSteps = [["01", "Start with safety and choice", "We listen to each young adult’s goals, preferences, culture, relationships, and experiences, building trust at their pace."], ["02", "Plan a stable transition", "Together, we create an individualized transition plan with clear goals, routines, relationships, and the supports needed for a steady start."], ["03", "Build everyday independence", "Young adults are supported to practice cooking, cleaning, budgeting, personal care, and other life skills in ways that respect their strengths and choices."], ["04", "Connect and move forward", "Support can include education, employment, emotional and social wellbeing, cultural connections, community engagement, and access to health and community resources."]];
   const configuredCareSteps = Array.isArray(details.careSteps) ? details.careSteps.map(item => { const value = item && typeof item === "object" ? item as Record<string, unknown> : {}; return [String(value.number || ""), String(value.title || ""), String(value.copy || "")] as [string, string, string]; }).filter(item => item[0] && item[1] && item[2]) : defaultCareSteps;
   return <SiteShell>
-    <PageHero eyebrow={content.eyebrow || "Children & families"} title={content.title || <>Care for them.<br /><em>Breathing room for you.</em></>} intro={content.intro || "Flexible, family-centred respite for children ages 3–17. Find the kind of support that makes the day work better for your child and your whole family."} note={typeof details.heroNote === "string" ? details.heroNote : "Serving Edmonton and surrounding communities · Direct billing to FSCD"} />
+    <PageHero eyebrow={content.eyebrow || "Children & families"} title={content.title || <>Support for their growth.<br /><em>Space for your family.</em></>} intro={content.intro || "Flexible, family-centred respite for children ages 3–17, with caring support that gives children room to grow and caregivers space to rest, work, or recharge."} note={typeof details.heroNote === "string" ? details.heroNote : "Serving Edmonton and surrounding communities · Direct billing to FSCD"} />
 
     <section className="programs-welcome">
       <div><p className="eyebrow"><span />FOUR WAYS TO FIND YOUR RHYTHM</p><h2>Support can look<br /><em>different every day.</em></h2></div>
-      <p>Oasis Care Services coordinates respite and connects families with qualified workers who plan safe, age-appropriate experiences around each child’s needs and interests.</p>
+      <p>Oasis Care Services connects families with qualified workers who create safe, age-appropriate experiences around each child’s needs and interests, while giving caregivers dependable room to recharge.</p>
     </section>
 
     <section className="program-showcase" aria-label="Children's support programs">
@@ -89,9 +89,9 @@ export default async function ProgramsPage() {
       </article>)}
     </section>
 
-    <section className="group-programs section-wrap"><div className="group-programs-heading"><p className="eyebrow"><span />GROUP AND COMMUNITY PROGRAMS</p><h2>Support beyond<br /><em>the front door.</em></h2><p>Our wider programs support adults, youth, and families who need a stable place to live, reconnect, or take their next step.</p></div><div className="group-program-grid">{configuredGroupPrograms.map(([title, copy], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
+    <section className="group-programs section-wrap"><div className="group-programs-heading"><p className="eyebrow"><span />GROUP AND COMMUNITY PROGRAMS</p><h2>Support beyond<br /><em>the front door.</em></h2><p>Our wider programs support adults, youth, and families who need a stable place to live, reconnect, or take their next step.</p></div><div className="group-program-grid">{configuredGroupPrograms.map(([title, copy]) => <article key={title}><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
 
-    <section className="care-process-band"><div><p className="eyebrow"><span />GROUP CARE, STEP BY STEP</p><h2>A clear beginning<br /><em>for every placement.</em></h2></div><ol>{configuredCareSteps.map(([number, title, copy]) => <li key={number}><b>{number}</b><span><strong>{title}</strong>{copy}</span></li>)}</ol></section>
+    <section className="care-process-band"><div><p className="eyebrow"><span />POST-MAJORITY TRANSITION</p><h2>A supported beginning<br /><em>for adulthood.</em></h2></div><ol>{configuredCareSteps.map(([number, title, copy]) => <li key={number}><b>{number}</b><span><strong>{title}</strong>{copy}</span></li>)}</ol></section>
 
     <section className="program-support-band"><div className="program-support-mark">✳</div><div><p className="eyebrow"><span />CONFIDENT, THOUGHTFUL CARE</p><h2>People you can feel good about.</h2><p>Our respite team members complete First Aid & CPR Level C, Child Intervention and Vulnerable Sector checks, and Non-violent Crisis Intervention training.</p></div><Link className="button button-dark" href="/contact">Talk with our team <span>↗</span></Link></section>
 
