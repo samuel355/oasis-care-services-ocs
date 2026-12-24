@@ -333,8 +333,6 @@ export function AdminConsole() {
       <DetailField label="Main email" value={stringValue(details, "email")} onChange={value => setDetail("email", value)} />
       <DetailField label="24/7 availability note" value={stringValue(details, "availability")} onChange={value => setDetail("availability", value)} multiline />
       <DetailField label="Address and hours" value={stringValue(details, "hours")} onChange={value => setDetail("hours", value)} multiline />
-      <DetailField label="Transportation heading" value={stringValue(details, "transportTitle")} onChange={value => setDetail("transportTitle", value)} />
-      <DetailField label="Transportation description" value={stringValue(details, "transportBody")} onChange={value => setDetail("transportBody", value)} multiline />
       <DetailField label="Children’s contact label" value={stringValue(details, "kidsLabel")} onChange={value => setDetail("kidsLabel", value)} />
     </div>;
   }
