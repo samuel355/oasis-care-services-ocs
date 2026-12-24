@@ -4,5 +4,12 @@ import { Header } from "./header";
 import { ScrollToTop } from "./scroll-to-top";
 
 export function SiteShell({ children }: { children: ReactNode }) {
-  return <><Header /><main>{children}</main><Footer /><ScrollToTop /></>;
+  return (
+    <>
+      <Header />
+      <main>{children}</main>
+      <Footer />
+      <ScrollToTop />
+    </>
+  );
 }

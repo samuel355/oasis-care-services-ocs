@@ -5,25 +5,35 @@ import "./forms.css";
 import "./programs.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  ),
   title: {
     default: "Oasis Care Services | Care that makes room for life",
     template: "%s | Oasis Care Services",
   },
   description:
     "Personalized home care, disability support, group living and children’s respite from Edmonton teams who put people first.",
-  keywords: ["home care Edmonton", "disability support", "group living", "children's respite", "Oasis Care Services"],
+  keywords: [
+    "home care Edmonton",
+    "disability support",
+    "group living",
+    "children's respite",
+    "Oasis Care Services",
+  ],
   openGraph: {
     type: "website",
     siteName: "Oasis Care Services",
     title: "Oasis Care Services | Care that makes room for life",
-    description: "Personalized home care, disability support, group living and children’s respite from Edmonton teams who put people first.",
+    description:
+      "Personalized home care, disability support, group living and children’s respite from Edmonton teams who put people first.",
     images: [{ url: "/brand/oasis-full.png", alt: "Oasis Care Services" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Oasis Care Services | Care that makes room for life",
-    description: "Personalized home care, disability support, group living and children’s respite from Edmonton teams who put people first.",
+    description:
+      "Personalized home care, disability support, group living and children’s respite from Edmonton teams who put people first.",
     images: ["/brand/oasis-full.png"],
   },
   icons: {
@@ -33,7 +43,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body>{children}</body>

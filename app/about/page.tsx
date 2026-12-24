@@ -98,7 +98,14 @@ export default async function AboutPage() {
           {story.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <p className="story-callout"><strong>Our team brings experience across FSCD, PDD, and Alberta Health Services.</strong> Staff complete role-specific training, including Indigenous cultural awareness, and we are a pre-qualified FSCD/PDD vendor.</p>
+          <p className="story-callout">
+            <strong>
+              Our team brings experience across FSCD, PDD, and Alberta Health
+              Services.
+            </strong>{" "}
+            Staff complete role-specific training, including Indigenous cultural
+            awareness, and we are a pre-qualified FSCD/PDD vendor.
+          </p>
         </div>
       </section>
       <section className="values-band">
