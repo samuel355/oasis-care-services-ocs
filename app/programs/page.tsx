@@ -162,6 +162,32 @@ export default async function ProgramsPage() {
         })
         .filter((item) => item[0] && item[1])
     : groupPrograms;
+  const postMajorityTitle =
+    typeof details.postMajorityTitle === "string"
+      ? details.postMajorityTitle
+      : "Post-majority group home";
+  const postMajorityBody =
+    typeof details.postMajorityBody === "string"
+      ? details.postMajorityBody
+      : "A supported residential living environment for young adults 18 and older who need continued guidance, supervision, life-skills development, and supportive services as they transition into independent adulthood.";
+  const postMajorityPurpose =
+    typeof details.postMajorityPurpose === "string"
+      ? details.postMajorityPurpose
+      : "The purpose is to provide a safe, stable, and structured home environment where young adults can develop independence, build confidence, strengthen life skills, and work toward long-term personal and social stability.";
+  const postMajorityServices = Array.isArray(details.postMajorityServices)
+    ? details.postMajorityServices.filter(
+        (item): item is string => typeof item === "string",
+      )
+    : [
+        "Safe and stable accommodation.",
+        "Daily living skills, including cooking, cleaning, budgeting, and personal care.",
+        "Education, employment, and career development support.",
+        "Emotional and social support using trauma-informed approaches.",
+        "Cultural connections and community engagement.",
+        "Support accessing health, mental health, and community resources.",
+        "Individualized transition planning and goal setting.",
+        "Positive relationship building and independent-living preparation.",
+      ];
   const defaultCareSteps = [
     [
       "01",
@@ -292,6 +318,26 @@ export default async function ProgramsPage() {
               <p>{copy}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="post-majority-section section-wrap">
+        <div className="post-majority-heading">
+          <p className="eyebrow">
+            <span />
+            A GUIDED PATH TO ADULTHOOD
+          </p>
+          <h2>{postMajorityTitle}</h2>
+          <p>{postMajorityBody}</p>
+          <p>{postMajorityPurpose}</p>
+        </div>
+        <div className="post-majority-services">
+          <h3>Services may include:</h3>
+          <ul>
+            {postMajorityServices.map((service) => (
+              <li key={service}>{service}</li>
+            ))}
+          </ul>
         </div>
       </section>
 

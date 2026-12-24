@@ -2371,6 +2371,54 @@ h2 em {
     font-size: 13px;
     line-height: 1.7;
 }
+.post-majority-section {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 10%;
+    padding-top: 15px;
+    padding-bottom: 95px;
+}
+.post-majority-heading h2 {
+    margin: 18px 0 14px;
+    font: 500 clamp(36px, 4vw, 55px)/1.05 Montserrat;
+    letter-spacing: -0.07em;
+}
+.post-majority-heading > p:not(.eyebrow),
+.post-majority-services li {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+.post-majority-heading > p:not(.eyebrow) {
+    max-width: 390px;
+}
+.post-majority-services {
+    padding: 28px 32px;
+    border: 1px solid #d2dfcf;
+    background: #edf4e8;
+}
+.post-majority-services h3 {
+    margin: 0 0 17px;
+    font: 600 19px Montserrat;
+}
+.post-majority-services ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.post-majority-services li {
+    position: relative;
+    padding-left: 18px;
+}
+.post-majority-services li::before {
+    position: absolute;
+    left: 0;
+    content: "✳";
+    color: var(--orange);
+}
 .care-process-band {
     display: grid;
     grid-template-columns: 0.75fr 1.25fr;
@@ -2514,6 +2562,19 @@ h2 em {
     .funding-columns,
     .group-program-grid {
         margin-top: 35px;
+        grid-template-columns: 1fr;
+    }
+    .post-majority-section {
+        display: block;
+        width: calc(100% - 40px);
+        padding-top: 0;
+        padding-bottom: 72px;
+    }
+    .post-majority-services {
+        margin-top: 30px;
+        padding: 23px;
+    }
+    .post-majority-services ul {
         grid-template-columns: 1fr;
     }
     .funding-columns article:last-child {

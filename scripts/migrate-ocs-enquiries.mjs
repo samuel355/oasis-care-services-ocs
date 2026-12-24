@@ -63,6 +63,7 @@ try {
     "018_ocs_community_cultural_participation.sql",
     "019_ocs_youth_transition_homes.sql",
     "020_ocs_post_majority_trauma_informed_language.sql",
+    "021_ocs_post_majority_guidance.sql",
   ]) {
     const migration = (
       await readFile(
