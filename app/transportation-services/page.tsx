@@ -8,8 +8,8 @@ export default function TransportationServicesPage() {
     eyebrow: "TRANSPORTATION SERVICES",
     title: "Getting there should feel possible.",
     intro: "Coordinated transportation helps people reach care, education, work, appointments, programs, and the community places that matter to them.",
-    image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85",
-    imageAlt: "Road leading through a bright natural landscape",
+    image: "/transportation-indigenous-family.png",
+    imageAlt: "Indigenous parent and child meeting a transportation support worker",
     overview: "We help families and referring professionals think through transportation barriers and coordinate practical, respectful travel support around the person’s needs and destination.",
     audience: "people who need support coordinating safe, reliable transportation to essential and community destinations.",
     includes: [

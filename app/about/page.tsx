@@ -85,28 +85,20 @@ export default async function AboutPage() {
         </div>
       </section>
       <section className="content-grid">
-        <div
-          className="story-photo"
-          style={{
-            backgroundImage: `url("${typeof details.storyImageUrl === "string" && details.storyImageUrl ? details.storyImageUrl : "https://images.unsplash.com/photo-1576765608866-5b51046452be?auto=format&fit=crop&w=900&q=85"}")`,
-          }}
-          role="img"
-          aria-label={
-            typeof details.storyImageAlt === "string" && details.storyImageAlt
-              ? details.storyImageAlt
-              : "Caregiver and client sharing a warm conversation"
-          }
-        />
+        <div className="story-photo-gallery" aria-label="The communities Oasis Care Services works alongside">
+          <img src="/community-cultural-participation.png" alt="Indigenous people sharing time together in a welcoming community setting" />
+          <img src="/about-african-family.png" alt="African Canadian family sharing connection across generations" />
+        </div>
         <div>
           <div className="content-label">
             {typeof details.storyLabel === "string"
               ? details.storyLabel
-              : "OUR APPROACH"}
+              : "OUR STORY"}
           </div>
           <h2>
             {typeof details.storyTitle === "string"
               ? details.storyTitle
-              : "Every person has strengths, hopes, and a story worth honouring."}
+              : "A community built around connection."}
           </h2>
           {story.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>

@@ -24,7 +24,7 @@ const coreServices = [
     title: "Transportation Services",
     copy: "Practical coordination for appointments, education, work, programs, and community destinations.",
     href: "/transportation-services",
-    image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85",
+    image: "/transportation-indigenous-family.png",
     alt: "Road leading through a bright natural landscape",
   },
 ];

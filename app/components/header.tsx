@@ -57,7 +57,7 @@ export function Header() {
           ))}
           <div className="nav-dropdown">
             <button
-              className={`nav-dropdown-toggle${pathname.startsWith("/services") || pathname === "/group-care" || pathname === "/respite-care" || pathname === "/transportation-services" ? " is-active" : ""}`}
+              className={`nav-dropdown-toggle${pathname.startsWith("/services") || pathname === "/group-care" || pathname === "/respite-care" || pathname === "/transportation-services" || pathname === "/supervised-transportation" ? " is-active" : ""}`}
               type="button"
               aria-haspopup="true"
             >
@@ -75,6 +75,14 @@ export function Header() {
                   {label}
                 </Link>
               ))}
+              <Link
+                className={pathname === "/supervised-transportation" ? "is-active" : undefined}
+                aria-current={pathname === "/supervised-transportation" ? "page" : undefined}
+                href="/supervised-transportation"
+                onClick={() => setOpen(false)}
+              >
+                Supervised Transportation &amp; Child Transfers
+              </Link>
               <span className="nav-dropdown-divider" />
               <Link href="/services" onClick={() => setOpen(false)}>View all three services <span>→</span></Link>
             </div>

@@ -26,8 +26,16 @@ const services = [
     title: "Transportation Services",
     copy: "Practical coordination for appointments, education, work, programs, and community destinations.",
     href: "/transportation-services",
-    image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85",
+    image: "/transportation-indigenous-family.png",
     alt: "Road leading through a bright natural landscape",
+  },
+  {
+    number: "04",
+    title: "Supervised Transportation",
+    copy: "Trauma-informed transportation and supervised transitions for children and youth when ordered, authorized, or coordinated by families and professionals.",
+    href: "/supervised-transportation",
+    image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1000&q=85",
+    alt: "Young person engaged in a supported outdoor activity",
   },
 ];
 

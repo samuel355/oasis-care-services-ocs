@@ -6,6 +6,7 @@ const serviceChoices = [
   "Group Care",
   "Respite Care",
   "Transportation Services",
+  "Supervised Transportation & Child Transfers",
   "Post-majority transition homes",
   "Children’s respite",
   "Community and cultural participation",
