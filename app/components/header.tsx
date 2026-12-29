@@ -7,10 +7,12 @@ import { useState } from "react";
 const links = [
   ["Home", "/"],
   ["About", "/about"],
-  ["Care & support", "/services"],
-  ["Programs", "/programs"],
-  ["Resources", "/resources"],
-  ["Careers", "/careers"],
+] as const;
+
+const serviceGroups = [
+  ["Services for Children & Youth", "/services/children-youth"],
+  ["Services for Adults", "/services/adults"],
+  ["Services for Families", "/services/families"],
 ] as const;
 
 export function Header() {
@@ -53,6 +55,30 @@ export function Header() {
               {label}
             </Link>
           ))}
+          <div className="nav-dropdown">
+            <button
+              className={`nav-dropdown-toggle${pathname.startsWith("/services") || pathname === "/group-care" || pathname === "/respite-care" || pathname === "/transportation-services" ? " is-active" : ""}`}
+              type="button"
+              aria-haspopup="true"
+            >
+              Services <span className="nav-dropdown-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div className="nav-dropdown-menu">
+              {serviceGroups.map(([label, href]) => (
+                <Link
+                  className={pathname === href ? "is-active" : undefined}
+                  aria-current={pathname === href ? "page" : undefined}
+                  key={href}
+                  href={href}
+                  onClick={() => setOpen(false)}
+                >
+                  {label}
+                </Link>
+              ))}
+              <span className="nav-dropdown-divider" />
+              <Link href="/services" onClick={() => setOpen(false)}>View all three services <span>→</span></Link>
+            </div>
+          </div>
           <Link
             className={`nav-mobile-contact${pathname === "/contact" ? " is-active" : ""}`}
             aria-current={pathname === "/contact" ? "page" : undefined}

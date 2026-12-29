@@ -12,20 +12,23 @@ export function Footer() {
               alt="Oasis Care Services"
             />
           </Link>
-          <p>Care that makes room for life.</p>
+          <p>Together, we create a brighter tomorrow.</p>
         </div>
         <div className="footer-column">
           <strong>Explore</strong>
-          <Link href="/about">Our story</Link>
-          <Link href="/services">Services</Link>
-          <Link href="/programs">Programs</Link>
-          <Link href="/careers">Careers</Link>
+          <Link href="/about">About Oasis</Link>
+          <Link href="/services">What we do</Link>
+          <Link href="/services/children-youth">Children &amp; youth</Link>
+          <Link href="/services/adults">Adults</Link>
+          <Link href="/services/families">Families</Link>
         </div>
         <div className="footer-column">
           <strong>Connect</strong>
-          <Link href="/resources">Resources</Link>
           <Link href="/contact">Contact</Link>
-          <Link href="/programs">Children&apos;s support</Link>
+          <Link href="/careers">Careers</Link>
+          <Link href="/group-care">Group Care</Link>
+          <Link href="/respite-care">Respite Care</Link>
+          <Link href="/transportation-services">Transportation</Link>
           <Link href="/admin">Admin dashboard</Link>
           <a
             href="https://liv-oasis.vercel.app/"
@@ -41,7 +44,7 @@ export function Footer() {
           <a href="mailto:info@oasiscareservices.ca">
             info@oasiscareservices.ca
           </a>
-          <small>Monday–Friday · 9:00 am–5:00 pm</small>
+          <small>Referrals and enquiries welcome</small>
         </div>
       </div>
       <div className="land-note">

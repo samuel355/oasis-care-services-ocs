@@ -9,31 +9,30 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   ),
   title: {
-    default: "Oasis Care Services | Care that makes room for life",
+    default: "Oasis Care Services | Group, respite, and transportation support",
     template: "%s | Oasis Care Services",
   },
   description:
-    "Personalized home care, disability support, group living and children’s respite from Edmonton teams who put people first.",
+    "Oasis Care Services provides focused group care, respite care, and transportation services for people, families, and referring professionals.",
   keywords: [
-    "home care Edmonton",
-    "disability support",
-    "group living",
-    "children's respite",
+    "group care Edmonton",
+    "respite care Edmonton",
+    "transportation services Edmonton",
     "Oasis Care Services",
   ],
   openGraph: {
     type: "website",
     siteName: "Oasis Care Services",
-    title: "Oasis Care Services | Care that makes room for life",
+    title: "Oasis Care Services | Group, respite, and transportation support",
     description:
-      "Personalized home care, disability support, group living and children’s respite from Edmonton teams who put people first.",
+      "Focused group care, respite care, and transportation services for people, families, and referring professionals.",
     images: [{ url: "/brand/oasis-full.png", alt: "Oasis Care Services" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Oasis Care Services | Care that makes room for life",
+    title: "Oasis Care Services | Group, respite, and transportation support",
     description:
-      "Personalized home care, disability support, group living and children’s respite from Edmonton teams who put people first.",
+      "Focused group care, respite care, and transportation services for people, families, and referring professionals.",
     images: ["/brand/oasis-full.png"],
   },
   icons: {

@@ -3,14 +3,13 @@
 import { FormEvent, useState } from "react";
 
 const serviceChoices = [
-  "Home care and daily living",
-  "Nursing or medication support",
-  "Group living or 24/7 respite",
-  "Youth transition homes or family support",
+  "Group Care",
+  "Respite Care",
+  "Transportation Services",
+  "Post-majority transition homes",
   "Children’s respite",
-  "Coordinated transportation",
-  "Community support",
-  "Social work or funding guidance",
+  "Community and cultural participation",
+  "Family support",
   "Other",
 ];
 

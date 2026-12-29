@@ -85,7 +85,7 @@ export default async function CareersPage() {
         <p>
           {typeof details.introBody === "string"
             ? details.introBody
-            : "Our team supports people across home care, disability services, group living, children’s programs, and community-based care. We value patience, accountability, cultural awareness, and a willingness to keep learning."}
+            : "Our team supports group care, respite care, and transportation services. We value patience, accountability, cultural awareness, trauma-informed practice, and a willingness to keep learning."}
         </p>
       </section>
       <section className="career-roles" aria-label="Open positions">
