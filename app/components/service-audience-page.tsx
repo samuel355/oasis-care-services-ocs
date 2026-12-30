@@ -7,17 +7,24 @@ type AudiencePage = {
   intro: string;
   audience: string;
   services: Array<[string, string, string]>;
+  heroImage?: string;
+  heroImageAlt?: string;
 };
 
 export function ServiceAudiencePage({ page }: { page: AudiencePage }) {
   return (
     <SiteShell>
-      <section className="page-hero">
+      <section className={`page-hero${page.heroImage ? " audience-page-hero" : ""}`}>
         <div className="page-hero-inner">
           <p className="eyebrow"><span />{page.eyebrow}</p>
           <h1>{page.title}</h1>
           <p className="page-intro">{page.intro}</p>
         </div>
+        {page.heroImage && (
+          <div className="audience-page-hero-image">
+            <img src={page.heroImage} alt={page.heroImageAlt || ""} />
+          </div>
+        )}
       </section>
       <section className="audience-intro section-wrap">
         <p className="eyebrow"><span />WHO THIS IS FOR</p>

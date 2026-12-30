@@ -8,8 +8,8 @@ export default function SupervisedTransportationPage() {
     eyebrow: "SUPERVISED TRANSPORTATION",
     title: "Safe transitions, held with care.",
     intro: "Trauma-informed transportation and supervised child transfers for situations that require thoughtful planning, clear boundaries, and consistent communication.",
-    image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1200&q=85",
-    imageAlt: "Young person engaged in a supported outdoor activity",
+    image: "/transportation-indigenous-family.png",
+    imageAlt: "Support worker accompanying a parent and child during transportation",
     overview: "This service may support transportation between approved caregivers, visit locations, programs, or other authorized destinations. Each arrangement must be confirmed in advance and carried out according to the applicable parenting, protection, child-welfare, or agency direction.",
     audience: "children and youth whose transportation or transitions require supervision, authorization, or coordination among families and professionals.",
     includes: [

@@ -10,6 +10,7 @@ export default function RespiteCarePage() {
     intro: "Flexible respite support gives children, youth, and families dependable breathing room while keeping relationships, routines, and dignity at the centre.",
     image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1200&q=85",
     imageAlt: "Young person engaged in a supported outdoor activity",
+    compactImage: true,
     overview: "Respite can happen at home, in the community, or through planned overnight support. We work with families to understand what would make the week feel more manageable and meaningful.",
     audience: "children, youth, families, and caregivers who need planned or flexible respite support.",
     includes: [

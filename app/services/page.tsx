@@ -44,9 +44,9 @@ export default function ServicesPage() {
     <SiteShell>
       <section className="page-hero">
         <div className="page-hero-inner">
-          <p className="eyebrow"><span />OUR THREE SERVICES</p>
-          <h1>Focused support.<br /><em>Clear next steps.</em></h1>
-          <p className="page-intro">Oasis Care Services is focused on group care, respite care, and transportation services for people, families, and referring professionals.</p>
+          <p className="eyebrow"><span />SUPPORT FOR THE JOURNEY</p>
+          <h1>Care that meets you<br /><em>where you are.</em></h1>
+          <p className="page-intro">Our group care, respite care, and transportation services are shaped around safety, belonging, daily wellbeing, and the next step that feels right for each person and family.</p>
         </div>
       </section>
       <section className="core-service-overview section-wrap">
@@ -63,8 +63,8 @@ export default function ServicesPage() {
         ))}
       </section>
       <section className="core-referral-strip">
-        <div><p className="eyebrow"><span />FOR FAMILIES AND REFERRERS</p><h2>Not sure where to start?</h2></div>
-        <p>Tell us what is happening, what matters most, and which service seems closest. We will help clarify the next conversation.</p>
+        <div><p className="eyebrow"><span />FOR FAMILIES AND REFERRERS</p><h2>A supported next step starts with a conversation.</h2></div>
+        <p>Tell us what is happening, what matters most, and which service feels closest. We will listen carefully and help clarify a thoughtful path forward.</p>
         <Link className="button button-dark" href="/contact">Start a referral <span>↗</span></Link>
       </section>
     </SiteShell>

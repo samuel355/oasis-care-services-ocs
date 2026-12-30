@@ -11,6 +11,7 @@ type CoreService = {
   overview: string;
   includes: string[];
   audience: string;
+  compactImage?: boolean;
 };
 
 export function CoreServicePage({ service }: { service: CoreService }) {
@@ -26,7 +27,7 @@ export function CoreServicePage({ service }: { service: CoreService }) {
             <Link className="text-link" href="#enquire">Ask a question <span>→</span></Link>
           </div>
         </div>
-        <div className="core-service-hero-image">
+        <div className={`core-service-hero-image${service.compactImage ? " core-service-hero-image-compact" : ""}`}>
           <img src={service.image} alt={service.imageAlt} />
         </div>
       </section>

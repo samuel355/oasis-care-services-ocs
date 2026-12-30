@@ -90,9 +90,9 @@ export default async function ResourcesPage() {
         title={
           content.title || (
             <>
-              A few helpful
+              Finding support can start
               <br />
-              <em>next steps.</em>
+              <em>with one clear step.</em>
             </>
           )
         }
@@ -140,9 +140,9 @@ export default async function ResourcesPage() {
             <span />A RESOURCE HUB FOR REAL LIFE
           </p>
           <h2>
-            Helpful by design.
+            Support for real life.
             <br />
-            <em>Human by nature.</em>
+            <em>Guidance with care.</em>
           </h2>
         </div>
         <div className="resource-audience-grid">
