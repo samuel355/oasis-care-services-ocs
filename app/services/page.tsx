@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteShell } from "../components/site-shell";
 
-export const metadata: Metadata = { title: "Our three services" };
+export const metadata: Metadata = { title: "Our four services" };
 
 const services = [
   {
@@ -46,7 +46,7 @@ export default function ServicesPage() {
         <div className="page-hero-inner">
           <p className="eyebrow"><span />SUPPORT FOR THE JOURNEY</p>
           <h1>Care that meets you<br /><em>where you are.</em></h1>
-          <p className="page-intro">Our group care, respite care, and transportation services are shaped around safety, belonging, daily wellbeing, and the next step that feels right for each person and family.</p>
+          <p className="page-intro">Our four services are shaped around safety, belonging, daily wellbeing, and the next step that feels right for each person and family.</p>
         </div>
       </section>
       <section className="core-service-overview section-wrap">

@@ -66,6 +66,7 @@ try {
     "021_ocs_post_majority_guidance.sql",
     "022_ocs_core_services_home_content.sql",
     "023_ocs_therapeutic_brand_language.sql",
+    "024_ocs_four_service_structure.sql",
   ]) {
     const migration = (
       await readFile(

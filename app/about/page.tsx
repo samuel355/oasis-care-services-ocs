@@ -9,6 +9,7 @@ const whatWeDo = [
   ["Group Care", "We create safe, stable residential environments where people can build routines, relationships, confidence, and independence."],
   ["Respite Care", "We give children, youth, and families room to rest, reconnect, participate, and move through everyday life with greater steadiness."],
   ["Transportation Services", "We help people reach appointments, education, work, programs, and community places that support wellbeing and belonging."],
+  ["Supervised Transportation", "We support authorized child transportation and transitions with clear planning, respectful handoffs, and trauma-informed communication."],
 ];
 
 export default async function AboutPage() {
@@ -17,7 +18,7 @@ export default async function AboutPage() {
   const story = Array.isArray(details.story)
     ? details.story.filter((item): item is string => typeof item === "string")
     : [
-      "Oasis Care Services is focused on three clear pathways: group care, respite care, and transportation services.",
+      "Oasis Care Services offers four clear pathways: group care, respite care, transportation services, and supervised transportation.",
       "We work with people, families, guardians, and referring professionals to create support around safety, choice, culture, relationships, and participation.",
       "We believe a focused service model makes it easier to understand what we offer, make a referral, and take the next step with confidence.",
       ];
@@ -65,7 +66,7 @@ export default async function AboutPage() {
         eyebrow={content.eyebrow || "A little about us"}
         title={<>Together, we create a<br /><em>brighter tomorrow.</em></>}
         intro={
-          "Oasis Care Services is a community-minded organization focused on group care, respite care, and transportation services that nurture dignity, independence, and belonging."
+          "Oasis Care Services is a community-minded organization offering four focused services that nurture dignity, independence, and belonging."
         }
       />
       <section className="about-what-we-do section-wrap">

@@ -27,6 +27,14 @@ const coreServices = [
     image: "/transportation-indigenous-family.png",
     alt: "Road leading through a bright natural landscape",
   },
+  {
+    number: "04",
+    title: "Supervised Transportation",
+    copy: "Trauma-informed transportation and supervised transitions for children and youth when authorized or coordinated by families and professionals.",
+    href: "/supervised-transportation",
+    image: "/children-youth-care.png",
+    alt: "Children engaged in a supported activity with a care worker",
+  },
 ];
 
 const values = [
@@ -99,7 +107,7 @@ export default async function HomePage() {
 
       <section className="core-referral-strip">
         <div><p className="eyebrow"><span />REFERRALS AND CONTACT</p><h2>Let’s start with a conversation.</h2></div>
-        <p>Families, guardians, professionals, and community partners are welcome to contact us about group care, respite care, or transportation services.</p>
+        <p>Families, guardians, professionals, and community partners are welcome to contact us about any of our four services.</p>
         <Link className="button button-dark" href="/contact">Contact Oasis <span>↗</span></Link>
       </section>
     </SiteShell>

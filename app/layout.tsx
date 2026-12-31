@@ -9,30 +9,31 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   ),
   title: {
-    default: "Oasis Care Services | Group, respite, and transportation support",
+    default: "Oasis Care Services | Group, respite, transportation, and supervised support",
     template: "%s | Oasis Care Services",
   },
   description:
-    "Oasis Care Services provides focused group care, respite care, and transportation services for people, families, and referring professionals.",
+    "Oasis Care Services provides four focused services: group care, respite care, transportation services, and supervised transportation for people, families, and referring professionals.",
   keywords: [
     "group care Edmonton",
     "respite care Edmonton",
     "transportation services Edmonton",
+    "supervised transportation Edmonton",
     "Oasis Care Services",
   ],
   openGraph: {
     type: "website",
     siteName: "Oasis Care Services",
-    title: "Oasis Care Services | Group, respite, and transportation support",
+    title: "Oasis Care Services | Group, respite, transportation, and supervised support",
     description:
-      "Focused group care, respite care, and transportation services for people, families, and referring professionals.",
+      "Four focused services: group care, respite care, transportation services, and supervised transportation for people, families, and referring professionals.",
     images: [{ url: "/brand/oasis-full.png", alt: "Oasis Care Services" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Oasis Care Services | Group, respite, and transportation support",
+    title: "Oasis Care Services | Group, respite, transportation, and supervised support",
     description:
-      "Focused group care, respite care, and transportation services for people, families, and referring professionals.",
+      "Four focused services: group care, respite care, transportation services, and supervised transportation for people, families, and referring professionals.",
     images: ["/brand/oasis-full.png"],
   },
   icons: {

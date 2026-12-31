@@ -29,6 +29,7 @@ export function Footer() {
           <Link href="/group-care">Group Care</Link>
           <Link href="/respite-care">Respite Care</Link>
           <Link href="/transportation-services">Transportation</Link>
+          <Link href="/supervised-transportation">Supervised transportation</Link>
           <Link href="/admin">Admin dashboard</Link>
           <a
             href="https://liv-oasis.vercel.app/"
