@@ -2009,6 +2009,61 @@ h2 em {
 .core-service-overview {
     grid-template-columns: repeat(3, 1fr);
 }
+.services-detail {
+    padding-top: 95px;
+    padding-bottom: 105px;
+}
+.services-detail-alt {
+    width: 100%;
+    background: #f1f4ec;
+}
+.services-detail-alt > .section-wrap {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+.services-section-heading {
+    max-width: 760px;
+    margin-bottom: 42px;
+}
+.services-section-heading h2 {
+    max-width: 760px;
+    margin: 18px 0 18px;
+    font: 500 clamp(36px, 4vw, 55px)/1.05 Montserrat, sans-serif;
+    letter-spacing: -0.07em;
+}
+.services-section-heading p:not(.eyebrow) {
+    max-width: 650px;
+    margin: 0 0 13px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.85;
+}
+.services-detail .core-service-sections {
+    padding-bottom: 0;
+}
+.services-detail .core-service-sections article {
+    height: 100%;
+}
+.services-detail .core-service-sections h3 {
+    margin: 18px 0 14px;
+    font: 500 clamp(26px, 3vw, 39px)/1.08 Montserrat, sans-serif;
+    letter-spacing: -0.06em;
+}
+.services-detail .core-service-sections article > p:not(.eyebrow) {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+.services-approach {
+    padding: 80px 0 95px;
+}
+.services-approach .section-wrap {
+    width: min(1180px, calc(100% - 88px));
+}
+.services-approach h2 {
+    margin: 18px 0 34px;
+}
 .core-home-service-card,
 .core-service-card {
     overflow: hidden;
@@ -3630,6 +3685,26 @@ h2 em {
     .core-service-intro {
         padding-top: 68px;
         padding-bottom: 34px;
+    }
+    .services-detail {
+        padding-top: 68px;
+        padding-bottom: 72px;
+    }
+    .services-detail-alt {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+    .services-section-heading h2 {
+        font-size: 39px;
+    }
+    .services-detail .core-service-sections {
+        width: 100%;
+    }
+    .services-approach {
+        padding: 68px 20px 75px;
+    }
+    .services-approach .section-wrap {
+        width: 100%;
     }
     .core-home-services,
     .core-service-overview {
