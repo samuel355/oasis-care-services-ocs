@@ -88,6 +88,20 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="core-home-services section-wrap">
+        <div className="core-home-services-heading">
+          <p className="eyebrow"><span />OUR SERVICES</p>
+          <h2>Support for Every Stage of Life.</h2>
+          <p>Explore thoughtful support for children, adults, families, caregivers and everyday journeys.</p>
+        </div>
+        {serviceCards.map((service) => (
+          <article className="core-home-service-card" key={service.href}>
+            <div className="core-home-service-image"><img src={service.image} alt={service.alt} /></div>
+            <div><span>{service.number}</span><h3>{service.title}</h3><p>{service.copy}</p><small>{service.detail}</small><Link className="text-link" href={service.href}>Explore {service.title} <span>→</span></Link></div>
+          </article>
+        ))}
+      </section>
+
       <section className="home-philosophy-section">
         <div className="home-philosophy-inner">
           <div>
@@ -106,20 +120,6 @@ export default function HomePage() {
         <p className="eyebrow"><span />OUR APPROACH</p>
         <h2>Support shaped by<br /><em>understanding.</em></h2>
         <div className="values-grid">{principles.map(([number, title, copy]) => <details className="principle-card" key={number}><summary><b>{number}</b><span>{title}</span><i aria-hidden="true">+</i></summary><p>{copy}</p></details>)}</div>
-      </section>
-
-      <section className="core-home-services section-wrap">
-        <div className="core-home-services-heading">
-          <p className="eyebrow"><span />OUR SERVICES</p>
-          <h2>Support for Every Stage of Life.</h2>
-          <p>Explore thoughtful support for children, adults, families, caregivers and everyday journeys.</p>
-        </div>
-        {serviceCards.map((service) => (
-          <article className="core-home-service-card" key={service.href}>
-            <div className="core-home-service-image"><img src={service.image} alt={service.alt} /></div>
-            <div><span>{service.number}</span><h3>{service.title}</h3><p>{service.copy}</p><small>{service.detail}</small><Link className="text-link" href={service.href}>Explore {service.title} <span>→</span></Link></div>
-          </article>
-        ))}
       </section>
 
       <section className="mission-vision section-wrap">
