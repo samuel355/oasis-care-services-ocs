@@ -55,16 +55,21 @@ export function CoreServicePage({ service }: { service: CoreService }) {
       {service.sections && service.sections.length > 0 && (
         <section className="core-service-sections section-wrap">
           {service.sections.map((section) => (
-            <article key={section.title}>
-              <p className="eyebrow"><span />{section.eyebrow}</p>
-              <h2>{section.title}</h2>
-              <p>{section.copy}</p>
-              {section.bullets && (
-                <ul>
-                  {section.bullets.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              )}
-            </article>
+            <details className="service-detail-accordion" key={section.title}>
+              <summary>
+                <span className="eyebrow"><span />{section.eyebrow}</span>
+                <strong>{section.title}</strong>
+                <i aria-hidden="true">+</i>
+              </summary>
+              <div className="service-detail-accordion-body">
+                <p>{section.copy}</p>
+                {section.bullets && (
+                  <ul>
+                    {section.bullets.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                )}
+              </div>
+            </details>
           ))}
         </section>
       )}

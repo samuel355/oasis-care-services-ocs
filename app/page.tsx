@@ -75,15 +75,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="core-service-intro section-wrap">
-        <p className="eyebrow"><span />EVERY PERSON HAS A STORY</p>
-        <h2>Every Person Has a Story.<br /><em>Every Person Deserves to Thrive.</em></h2>
-        <p>Understanding the individual is the starting point for care that feels respectful, consistent and meaningful.</p>
+      <section className="home-story-section section-wrap">
+        <div className="home-story-copy">
+          <p className="eyebrow"><span />EVERY PERSON HAS A STORY</p>
+          <h2>Every Person Has a Story.<br /><em>Every Person Deserves to Thrive.</em></h2>
+          <p>Understanding comes first. From there, care can feel respectful, consistent and meaningful.</p>
+        </div>
+        <div className="home-story-points">
+          <article><span>01</span><strong>Listen first</strong><p>We begin with the person, not a label.</p></article>
+          <article><span>02</span><strong>See strengths</strong><p>We notice abilities, choices and aspirations.</p></article>
+          <article><span>03</span><strong>Build belonging</strong><p>We create space for connection and confidence.</p></article>
+        </div>
       </section>
 
-      <section className="mission-section">
-        <div><p className="eyebrow"><span />OUR PHILOSOPHY</p><h2>Care Beyond <em>Everyday Support.</em></h2></div>
-        <p>We create opportunities for confidence, connection, emotional security and meaningful participation in everyday life.</p>
+      <section className="home-philosophy-section">
+        <div className="home-philosophy-inner">
+          <div>
+            <p className="eyebrow"><span />OUR PHILOSOPHY</p>
+            <h2>Care Beyond <em>Everyday Support.</em></h2>
+          </div>
+          <div className="home-philosophy-grid">
+            <span>Emotional safety</span>
+            <span>Positive relationships</span>
+            <span>Meaningful participation</span>
+          </div>
+        </div>
       </section>
 
       <section className="values-band">
