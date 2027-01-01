@@ -87,7 +87,6 @@ export default async function AboutPage() {
       <section className="content-grid">
         <div className="story-photo-gallery" aria-label="The communities Oasis Care Services works alongside">
           <img src="/community-cultural-participation.png" alt="Indigenous people sharing time together in a welcoming community setting" />
-          <img src="/about-african-family.png" alt="African Canadian family sharing connection across generations" />
         </div>
         <div>
           <div className="content-label">
