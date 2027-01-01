@@ -605,7 +605,7 @@ h2 em {
 .contact-form-panel h2 {
     margin: 0;
     font:
-        500 clamp(36px, 4vw, 55px)/1.05 Montserrat,
+        500 clamp(34px, 3.5vw, 50px)/1.05 Montserrat,
         sans-serif;
     letter-spacing: -0.07em;
 }
@@ -1918,9 +1918,9 @@ h2 em {
 }
 .core-home-hero h1,
 .core-service-hero h1 {
-    max-width: 700px;
+    max-width: 620px;
     margin: 18px 0 18px;
-    font: 600 clamp(48px, 6vw, 82px)/1.02 Montserrat, sans-serif;
+    font: 600 clamp(42px, 5vw, 68px)/1.05 Montserrat, sans-serif;
     letter-spacing: -0.07em;
 }
 .core-home-hero h1 em,
@@ -2894,7 +2894,7 @@ h2 em {
         border-radius: 8px 90px 8px 8px;
     }
     .page-hero h1 {
-        font-size: clamp(44px, 12vw, 65px);
+        font-size: clamp(38px, 10vw, 54px);
     }
     .page-intro {
         font-size: 15px;
@@ -3744,7 +3744,7 @@ h2 em {
     }
     .core-home-hero h1,
     .core-service-hero h1 {
-        font-size: clamp(44px, 12vw, 65px);
+        font-size: clamp(40px, 10vw, 56px);
     }
     .core-service-intro {
         padding-top: 68px;
