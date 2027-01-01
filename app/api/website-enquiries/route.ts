@@ -3,14 +3,13 @@ import { getEnquiryDatabase } from "../../lib/database";
 import { hasAdminSession, isAdmin } from "../../lib/admin-auth";
 
 const allowedServices = new Set([
+  "Foster Care",
   "Group Care",
+  "Family Support",
+  "Family Reunification",
   "Respite Care",
-  "Transportation Services",
-  "Supervised Transportation & Child Transfers",
-  "Post-majority transition homes",
-  "Children’s respite",
-  "Community and cultural participation",
-  "Family support",
+  "General Transportation",
+  "Supervised Transportation",
   "Other",
 ]);
 
@@ -87,7 +86,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "We couldn’t save your enquiry just now. Please call our team instead.",
+          "Your message could not be submitted. Please check your details and try again.",
       },
       { status: 503 },
     );

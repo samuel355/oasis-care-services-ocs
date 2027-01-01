@@ -53,15 +53,15 @@ export default async function CareersPage() {
         title={
           content.title || (
             <>
-              Bring your care
+              Be Part of Care
               <br />
-              <em>to meaningful work.</em>
+              <em>That Makes a Difference.</em>
             </>
           )
         }
         intro={
           content.intro ||
-          "We are building a thoughtful team of people who believe support should be practical, respectful, and grounded in real relationships."
+          "Meaningful care begins with people who value compassion, patience and genuine human connection. At Oasis Care Services, we appreciate individuals who are committed to supporting others with understanding, professionalism and respect."
         }
       />
       <section className="careers-intro section-wrap">
@@ -75,9 +75,9 @@ export default async function CareersPage() {
               details.introTitle
             ) : (
               <>
-                Good care starts with
+                More Than a Job.
                 <br />
-                <em>good people.</em>
+                <em>An Opportunity to Make a Difference.</em>
               </>
             )}
           </h2>
@@ -85,7 +85,7 @@ export default async function CareersPage() {
         <p>
           {typeof details.introBody === "string"
             ? details.introBody
-            : "Our team supports group care, respite care, transportation services, and supervised transportation. We value patience, accountability, cultural awareness, trauma-informed practice, and a willingness to keep learning."}
+            : "The quality of care is shaped by the people who provide it. Working in a supportive care environment requires empathy, responsibility, communication and an appreciation of individual differences. We value people who understand the importance of positive relationships and creating meaningful experiences for others."}
         </p>
       </section>
       <section className="career-roles" aria-label="Open positions">

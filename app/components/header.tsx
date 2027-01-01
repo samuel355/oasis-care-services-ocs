@@ -6,13 +6,15 @@ import { useState } from "react";
 
 const links = [
   ["Home", "/"],
-  ["About", "/about"],
+  ["About Us", "/about"],
 ] as const;
 
 const serviceGroups = [
-  ["Services for Children & Youth", "/services/children-youth"],
-  ["Services for Adults", "/services/adults"],
-  ["Services for Families", "/services/families"],
+  ["Children & Youth", "/services/children-youth"],
+  ["Adults", "/services/adults"],
+  ["Families", "/services/families"],
+  ["Respite Care", "/respite-care"],
+  ["Transportation Services", "/transportation-services"],
 ] as const;
 
 export function Header() {
@@ -57,11 +59,11 @@ export function Header() {
           ))}
           <div className="nav-dropdown">
             <button
-              className={`nav-dropdown-toggle${pathname.startsWith("/services") || pathname === "/group-care" || pathname === "/respite-care" || pathname === "/transportation-services" || pathname === "/supervised-transportation" ? " is-active" : ""}`}
+              className={`nav-dropdown-toggle${pathname.startsWith("/services") || pathname === "/group-care" || pathname === "/foster-care" || pathname === "/family-support" || pathname === "/family-reunification" || pathname === "/respite-care" || pathname === "/transportation-services" || pathname === "/supervised-transportation" ? " is-active" : ""}`}
               type="button"
               aria-haspopup="true"
             >
-              Services <span className="nav-dropdown-chevron" aria-hidden="true">⌄</span>
+              Our Services <span className="nav-dropdown-chevron" aria-hidden="true">⌄</span>
             </button>
             <div className="nav-dropdown-menu">
               {serviceGroups.map(([label, href]) => (
@@ -75,29 +77,29 @@ export function Header() {
                   {label}
                 </Link>
               ))}
-              <Link
-                className={pathname === "/supervised-transportation" ? "is-active" : undefined}
-                aria-current={pathname === "/supervised-transportation" ? "page" : undefined}
-                href="/supervised-transportation"
-                onClick={() => setOpen(false)}
-              >
-                Supervised Transportation &amp; Child Transfers
-              </Link>
               <span className="nav-dropdown-divider" />
-              <Link href="/services" onClick={() => setOpen(false)}>View all four services <span>→</span></Link>
+              <Link href="/services" onClick={() => setOpen(false)}>View all services <span>→</span></Link>
             </div>
           </div>
+          <Link
+            className={pathname === "/careers" ? "is-active" : undefined}
+            aria-current={pathname === "/careers" ? "page" : undefined}
+            href="/careers"
+            onClick={() => setOpen(false)}
+          >
+            Careers
+          </Link>
           <Link
             className={`nav-mobile-contact${pathname === "/contact" ? " is-active" : ""}`}
             aria-current={pathname === "/contact" ? "page" : undefined}
             href="/contact"
             onClick={() => setOpen(false)}
           >
-            Let&apos;s talk <span>↗</span>
+            Contact Us <span>↗</span>
           </Link>
         </nav>
         <Link className="nav-cta" href="/contact">
-          Let&apos;s talk <span>↗</span>
+          Contact Us <span>↗</span>
         </Link>
         <button
           className={`menu-toggle${open ? " is-open" : ""}`}

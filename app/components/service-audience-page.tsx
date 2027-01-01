@@ -6,9 +6,19 @@ type AudiencePage = {
   title: string;
   intro: string;
   audience: string;
-  services: Array<[string, string, string]>;
+  introCopy: string;
+  services: Array<{
+    number: string;
+    title: string;
+    heading: string;
+    copy: string;
+    href: string;
+  }>;
   heroImage?: string;
   heroImageAlt?: string;
+  approach: string[];
+  closingTitle: string;
+  closingCopy: string;
 };
 
 export function ServiceAudiencePage({ page }: { page: AudiencePage }) {
@@ -29,22 +39,32 @@ export function ServiceAudiencePage({ page }: { page: AudiencePage }) {
       <section className="audience-intro section-wrap">
         <p className="eyebrow"><span />WHO THIS IS FOR</p>
         <h2>{page.audience}</h2>
-        <p>Our team will listen with care, understand your strengths and goals, and help identify a supportive next conversation.</p>
+        <p>{page.introCopy}</p>
       </section>
       <section className="audience-services section-wrap">
-        {page.services.map(([number, title, copy]) => (
-          <article key={title}>
-            <span>{number}</span>
-            <h3>{title}</h3>
-            <p>{copy}</p>
-            <Link className="text-link" href={title === "Group Care" ? "/group-care" : title === "Respite Care" ? "/respite-care" : "/transportation-services"}>Explore this service <span>→</span></Link>
+        {page.services.map((service) => (
+          <article key={service.title}>
+            <span>{service.number}</span>
+            <h3>{service.heading}</h3>
+            <p>{service.copy}</p>
+            <Link className="text-link" href={service.href}>Learn more <span>→</span></Link>
           </article>
         ))}
       </section>
+      <section className="audience-approach section-wrap">
+        <div>
+          <p className="eyebrow"><span />OUR APPROACH</p>
+          <h2>Support shaped around the person.</h2>
+          <p>We work with care, consistency and respect so each person can experience safety, connection and meaningful growth.</p>
+        </div>
+        <ul>
+          {page.approach.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      </section>
       <section className="core-referral-strip">
-        <div><p className="eyebrow"><span />REFERRALS WELCOME</p><h2>Ready to talk?</h2></div>
-        <p>Families, guardians, professionals, and community partners can contact Oasis directly.</p>
-        <Link className="button button-dark" href="/contact">Start a referral <span>↗</span></Link>
+        <div><p className="eyebrow"><span />REFERRALS WELCOME</p><h2>{page.closingTitle}</h2></div>
+        <p>{page.closingCopy}</p>
+        <Link className="button button-dark" href="/contact">Contact Us <span>↗</span></Link>
       </section>
     </SiteShell>
   );

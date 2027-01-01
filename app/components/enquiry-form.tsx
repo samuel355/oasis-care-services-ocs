@@ -3,14 +3,13 @@
 import { FormEvent, useState } from "react";
 
 const serviceChoices = [
+  "Foster Care",
   "Group Care",
+  "Family Support",
+  "Family Reunification",
   "Respite Care",
-  "Transportation Services",
-  "Supervised Transportation & Child Transfers",
-  "Post-majority transition homes",
-  "Children’s respite",
-  "Community and cultural participation",
-  "Family support",
+  "General Transportation",
+  "Supervised Transportation",
   "Other",
 ];
 
@@ -80,7 +79,7 @@ export function EnquiryForm() {
         Website
         <input name="website" tabIndex={-1} autoComplete="off" />
       </label>
-      <label htmlFor="name">Your name</label>
+      <label htmlFor="name">Full Name</label>
       <input
         id="name"
         name="name"
@@ -89,7 +88,7 @@ export function EnquiryForm() {
         maxLength={120}
         required
       />
-      <label htmlFor="email">Email address</label>
+      <label htmlFor="email">Email Address</label>
       <input
         id="email"
         type="email"
@@ -100,7 +99,7 @@ export function EnquiryForm() {
         required
       />
       <label htmlFor="phone">
-        Phone number <span className="optional-label">Optional</span>
+        Phone Number <span className="optional-label">Optional</span>
       </label>
       <input
         id="phone"
@@ -119,7 +118,7 @@ export function EnquiryForm() {
           );
         }}
       />
-      <label htmlFor="supportFor">Who is support for?</label>
+      <label htmlFor="supportFor">Who Are You Enquiring For?</label>
       <select
         id="supportFor"
         name="supportFor"
@@ -128,17 +127,14 @@ export function EnquiryForm() {
         required
       >
         <option value="">Choose one</option>
-        <option>Myself</option>
-        <option>A family member or loved one</option>
-        <option>A child or young person</option>
-        <option>A client I support professionally</option>
-        <option>Someone else</option>
+        <option>Children &amp; Youth</option>
+        <option>Adults</option>
+        <option>Families</option>
+        <option>General Enquiry</option>
       </select>
       <fieldset className="service-fieldset">
-        <legend>Which services are you interested in?</legend>
-        <p>
-          Select all that feel relevant. We can help you work out the details.
-        </p>
+        <legend>Service of Interest</legend>
+        <p>Select all that feel relevant. We can help you work out the details.</p>
         <div className="service-checkbox-grid">
           {serviceChoices.map((service) => (
             <label className="service-checkbox" key={service}>
@@ -168,7 +164,7 @@ export function EnquiryForm() {
         </div>
       )}
       <label htmlFor="message">
-        Anything else you’d like us to know?{" "}
+        How Can We Help?{" "}
         <span className="optional-label">Optional</span>
       </label>
       <textarea
@@ -187,18 +183,16 @@ export function EnquiryForm() {
       </button>
       {state === "sent" && (
         <p className="form-success" role="status">
-          Thanks for reaching out. Your enquiry is with our team.
+          Thank you for contacting Oasis Care Services. Your enquiry has been
+          received, and our team will be in touch.
         </p>
       )}
       {state === "error" && (
         <p className="form-error" role="alert">
-          {error}
+          {error || "Your message could not be submitted. Please check your details and try again."}
         </p>
       )}
-      <small>
-        We’ll use your information to respond to this enquiry. Please don’t
-        include urgent or confidential health information.
-      </small>
+      <small>We’ll use your information to respond to this enquiry. Online enquiries can be submitted at any time; this does not necessarily mean 24-hour staffed support. Please don’t include urgent or confidential health information.</small>
     </form>
   );
 }

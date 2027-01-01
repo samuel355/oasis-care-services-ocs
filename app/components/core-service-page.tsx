@@ -11,7 +11,16 @@ type CoreService = {
   overview: string;
   includes: string[];
   audience: string;
+  sections?: Array<{
+    eyebrow: string;
+    title: string;
+    copy: string;
+    bullets?: string[];
+  }>;
   compactImage?: boolean;
+  referralTitle?: string;
+  referralCopy?: string;
+  referralButton?: string;
 };
 
 export function CoreServicePage({ service }: { service: CoreService }) {
@@ -43,11 +52,27 @@ export function CoreServicePage({ service }: { service: CoreService }) {
           <ul>{service.includes.map((item) => <li key={item}>{item}</li>)}</ul>
         </div>
       </section>
+      {service.sections && service.sections.length > 0 && (
+        <section className="core-service-sections section-wrap">
+          {service.sections.map((section) => (
+            <article key={section.title}>
+              <p className="eyebrow"><span />{section.eyebrow}</p>
+              <h2>{section.title}</h2>
+              <p>{section.copy}</p>
+              {section.bullets && (
+                <ul>
+                  {section.bullets.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              )}
+            </article>
+          ))}
+        </section>
+      )}
       <section className="core-service-referral" id="enquire">
         <div>
           <p className="eyebrow"><span />REFERRALS WELCOME</p>
-          <h2>Let’s talk about the right next step.</h2>
-          <p>Families, guardians, professionals, and community partners can contact us to ask a question or start a referral conversation.</p>
+          <h2>{service.referralTitle || "Let’s talk about the right next step."}</h2>
+          <p>{service.referralCopy || "Families, guardians, professionals, and community partners can contact us to ask a question or start a referral conversation."}</p>
         </div>
         <div className="core-service-form">
           <EnquiryForm />

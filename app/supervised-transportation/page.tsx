@@ -6,19 +6,21 @@ export const metadata: Metadata = { title: "Supervised Transportation and Child 
 export default function SupervisedTransportationPage() {
   return <CoreServicePage service={{
     eyebrow: "SUPERVISED TRANSPORTATION",
-    title: "Safe transitions, held with care.",
-    intro: "Trauma-informed transportation and supervised child transfers for situations that require thoughtful planning, clear boundaries, and consistent communication.",
+    title: "Safe Transitions. Careful Coordination.",
+    intro: "Supervised transportation involves carefully coordinated journeys where additional attention and oversight are required, particularly when supporting children and young people.",
     image: "/transportation-indigenous-family.png",
     imageAlt: "Support worker accompanying a parent and child during transportation",
-    overview: "This service may support transportation between approved caregivers, visit locations, programs, or other authorized destinations. Each arrangement must be confirmed in advance and carried out according to the applicable parenting, protection, child-welfare, or agency direction.",
-    audience: "children and youth whose transportation or transitions require supervision, authorization, or coordination among families and professionals.",
+    overview: "The approach places safety, dignity and emotional wellbeing at the centre of every journey and transition. Clear communication, appropriate preparation and professional responsibility guide the transportation experience.",
+    audience: "children and young people whose transportation or transitions require additional coordination and oversight.",
     includes: [
       "Transportation between approved locations and caregivers.",
       "Neutral, respectful handoffs and transition support.",
-      "Following the applicable court order, agreement, or agency direction.",
-      "Trauma-informed communication that prioritizes emotional safety.",
-      "Clear scheduling and communication with authorized adults and professionals.",
-      "Objective documentation of transportation and handoff details.",
+      "Following applicable authorisations, agreements and safeguarding requirements.",
+      "Clear scheduling and communication.",
+      "Attention to individual needs and emotional wellbeing.",
+      "Appropriate documentation where required.",
     ],
+    referralTitle: "Enquire about supervised transportation.",
+    referralCopy: "All arrangements must be confirmed in advance and follow applicable authorisations, agreements and safeguarding requirements.",
   }} />;
 }

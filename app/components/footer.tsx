@@ -12,24 +12,23 @@ export function Footer() {
               alt="Oasis Care Services"
             />
           </Link>
-          <p>Together, we create a brighter tomorrow.</p>
+          <p>Compassionate, personalised support that recognises individual strengths, promotes wellbeing and encourages meaningful relationships, personal growth and independence.</p>
         </div>
         <div className="footer-column">
-          <strong>Explore</strong>
-          <Link href="/about">About Oasis</Link>
-          <Link href="/services">What we do</Link>
-          <Link href="/services/children-youth">Children &amp; youth</Link>
+          <strong>Quick Links</strong>
+          <Link href="/">Home</Link>
+          <Link href="/about">About Us</Link>
+          <Link href="/services">Our Services</Link>
+          <Link href="/careers">Careers</Link>
+          <Link href="/contact">Contact Us</Link>
+        </div>
+        <div className="footer-column">
+          <strong>Services</strong>
+          <Link href="/services/children-youth">Children &amp; Youth</Link>
           <Link href="/services/adults">Adults</Link>
           <Link href="/services/families">Families</Link>
-        </div>
-        <div className="footer-column">
-          <strong>Connect</strong>
-          <Link href="/contact">Contact</Link>
-          <Link href="/careers">Careers</Link>
-          <Link href="/group-care">Group Care</Link>
           <Link href="/respite-care">Respite Care</Link>
-          <Link href="/transportation-services">Transportation</Link>
-          <Link href="/supervised-transportation">Supervised transportation</Link>
+          <Link href="/transportation-services">Transportation Services</Link>
           <Link href="/admin">Admin dashboard</Link>
           <a
             href="https://liv-oasis.vercel.app/"

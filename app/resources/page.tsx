@@ -34,8 +34,8 @@ export default async function ResourcesPage() {
           [
             "/contact",
             "FAMILY SUPPORT",
-            "Family Support for Children with Disabilities",
-            "Talk with our team about family supports, funding, and the questions to ask next.",
+            "Family Support",
+            "Talk with our team about family relationships, support needs and the questions to ask next.",
           ],
           [
             "/contact",
@@ -44,10 +44,10 @@ export default async function ResourcesPage() {
             "Connect with our team to discuss PDD-related support and service planning.",
           ],
           [
-            "/programs",
-            "CHILDREN’S RESPITE",
-            "Children’s support programs",
-            "Explore care options for children ages 3–17.",
+            "/services/children-youth",
+            "CHILDREN & YOUTH",
+            "Support for children and young people",
+            "Explore Foster Care and Group Care support for children and young people.",
           ],
         ];
   const audiences = Array.isArray(details.audiences)

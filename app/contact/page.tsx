@@ -16,15 +16,15 @@ export default async function ContactPage() {
         title={
           content.title || (
             <>
-              Let’s find your
+              Let&apos;s start a
               <br />
-              <em>next right step.</em>
+              <em>conversation.</em>
             </>
           )
         }
         intro={
           content.intro ||
-          "Tell us what kind of support you’re looking for. A real person from our Edmonton team will help you explore what could work."
+          "Understanding your circumstances is the first step towards identifying meaningful support. Whether you are enquiring for yourself, a family member or someone you work with, Oasis Care Services welcomes the opportunity to listen and explore available support options."
         }
       />
       <section className="contact-grid">
@@ -38,7 +38,7 @@ export default async function ContactPage() {
           <h2>
             {typeof details.contactTitle === "string"
               ? details.contactTitle
-              : "We’re here to help."}
+              : "How Can We Support You?"}
           </h2>
           <div className="contact-block">
             <small>Oasis Care Services</small>
@@ -58,11 +58,11 @@ export default async function ContactPage() {
             </a>
           </div>
           <div className="contact-availability">
-            <strong>24/7</strong>
+            <strong>ONLINE</strong>
             <p>
               {typeof details.availability === "string"
                 ? details.availability
-                : "Submit an enquiry anytime. Our team will follow up as soon as possible."}
+                : "Online enquiries can be submitted at any time. Our team will follow up as soon as possible; this does not necessarily mean 24-hour staffed support."}
             </p>
           </div>
         </div>
@@ -71,10 +71,10 @@ export default async function ContactPage() {
             <span />
             SEND AN ENQUIRY
           </p>
-          <h2>How can we help?</h2>
+          <h2>How Can We Support You?</h2>
           <p className="form-intro">
-            Tell us what kind of support you’re looking for and our team will
-            follow up.
+            Share a little information about your enquiry. Our team will review
+            your message and get back to you.
           </p>
           <EnquiryForm />
         </div>

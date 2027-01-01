@@ -6,20 +6,43 @@ export const metadata: Metadata = { title: "Respite Care" };
 export default function RespiteCarePage() {
   return <CoreServicePage service={{
     eyebrow: "RESPITE CARE",
-    title: "Room to rest. Time to reconnect.",
-    intro: "Flexible respite support gives children, youth, and families dependable breathing room while keeping relationships, routines, and dignity at the centre.",
-    image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1200&q=85",
-    imageAlt: "Young person engaged in a supported outdoor activity",
-    compactImage: true,
-    overview: "Respite can happen at home, in the community, or through planned overnight support. We work with families to understand what would make the week feel more manageable and meaningful.",
-    audience: "children, youth, families, and caregivers who need planned or flexible respite support.",
+    title: "Meaningful Care. Time to Rest and Recharge.",
+    intro: "Respite care provides individuals with positive and supportive experiences while giving family members and caregivers valuable time to rest, recharge and attend to personal responsibilities.",
+    image: "/about-african-family.png",
+    imageAlt: "Family members sharing a meaningful activity with supportive care",
+    overview: "At Oasis Care Services, respite support recognises the needs of both individuals receiving care and those who provide everyday support. Care is shaped around personal routines, preferences and individual needs, with arrangements confirmed in advance.",
+    audience: "children and youth, adults, families and caregivers who may benefit from planned respite support.",
     includes: [
       "In-home respite shaped around familiar routines.",
-      "Community activities, recreation, and cultural participation.",
-      "Overnight and short-term respite options.",
-      "Support with transitions, outings, and appointments.",
-      "Age-appropriate activities built around interests and strengths.",
-      "A clear plan that can adapt as family needs change.",
+      "Community-based activities and experiences.",
+      "Planned short-term or overnight respite, where available.",
+      "Individualised support and attention.",
+      "Positive relationships and meaningful activities.",
+      "Respect for personal preferences and family circumstances.",
     ],
+    sections: [
+      {
+        eyebrow: "CHILDREN & YOUTH",
+        title: "Respite Support for Children & Youth.",
+        copy: "Respite for children and young people recognises developmental needs, interests and routines. Positive activities and consistent support can help create comfort, engagement and confidence.",
+      },
+      {
+        eyebrow: "ADULTS",
+        title: "Respite Support for Adults.",
+        copy: "Adult respite provides individualised support that encourages comfort, participation, meaningful activities and positive relationships while respecting personal choices.",
+      },
+      {
+        eyebrow: "FAMILIES & CAREGIVERS",
+        title: "Respite Support for Families and Caregivers.",
+        copy: "Temporary support can allow family members and caregivers to rest, attend appointments, manage responsibilities and focus on personal wellbeing. Specific arrangements and availability are confirmed with the organisation.",
+      },
+      {
+        eyebrow: "OUR APPROACH",
+        title: "A positive experience for everyone.",
+        copy: "Respite care should be meaningful for the individual receiving support and reassuring for the family. Our approach values comfort, personal choice, engagement and positive relationships while recognising caregiver wellbeing.",
+      },
+    ],
+    referralTitle: "Support for your loved ones. Reassurance for your family.",
+    referralCopy: "Every family deserves support and every individual deserves a positive care experience. Contact us to discuss what may fit your circumstances.",
   }} />;
 }
