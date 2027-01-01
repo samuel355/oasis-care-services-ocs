@@ -32,22 +32,22 @@ export default async function ResourcesPage() {
       ? textLinks
       : [
           [
-            "/contact",
-            "FAMILY SUPPORT",
-            "Family Support",
-            "Talk with our team about family relationships, support needs and the questions to ask next.",
-          ],
-          [
-            "/contact",
-            "ADULT SUPPORT",
-            "Persons with Developmental Disabilities",
-            "Connect with our team to discuss PDD-related support and service planning.",
-          ],
-          [
             "/services/children-youth",
             "CHILDREN & YOUTH",
             "Support for children and young people",
             "Explore Foster Care and Group Care support for children and young people.",
+          ],
+          [
+            "/respite-care",
+            "RESPITE CARE",
+            "Planned support for children and caregivers",
+            "Learn about temporary respite support shaped around children and youth.",
+          ],
+          [
+            "/transportation-services",
+            "TRANSPORTATION",
+            "Journeys across Alberta",
+            "Explore transportation for family visits, connections, activities and after-hours arrangements.",
           ],
         ];
   const audiences = Array.isArray(details.audiences)

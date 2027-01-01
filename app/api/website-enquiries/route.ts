@@ -4,12 +4,9 @@ import { hasAdminSession, isAdmin } from "../../lib/admin-auth";
 
 const allowedServices = new Set([
   "Foster Care",
-  "Group Care",
-  "Family Support",
-  "Family Reunification",
+  "Children & Youth Group Care",
   "Respite Care",
-  "General Transportation",
-  "Supervised Transportation",
+  "Transportation Services",
   "Other",
 ]);
 

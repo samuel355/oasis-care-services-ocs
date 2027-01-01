@@ -10,6 +10,7 @@ type CoreService = {
   imageAlt: string;
   overview: string;
   includes: string[];
+  includesTitle?: string;
   audience: string;
   sections?: Array<{
     eyebrow: string;
@@ -48,7 +49,7 @@ export function CoreServicePage({ service }: { service: CoreService }) {
           <p className="service-audience"><strong>Designed for:</strong> {service.audience}</p>
         </div>
         <div className="core-service-includes">
-          <h3>Support can include:</h3>
+          <h3>{service.includesTitle || "Support can include:"}</h3>
           <ul>{service.includes.map((item) => <li key={item}>{item}</li>)}</ul>
         </div>
       </section>

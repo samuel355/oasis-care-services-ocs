@@ -13,14 +13,13 @@ export const metadata: Metadata = {
     template: "%s | Oasis Care Services",
   },
   description:
-    "Oasis Care Services provides compassionate care and support for children, adults and families through Children & Youth, Adults, Families, Respite Care and Transportation Services.",
+    "Oasis Care Services provides compassionate support for children and youth through Children & Youth, Respite Care and Transportation Services across Alberta.",
   keywords: [
     "foster care Edmonton",
     "group care Edmonton",
-    "family support Edmonton",
     "respite care Edmonton",
     "transportation services Edmonton",
-    "supervised transportation Edmonton",
+    "after-hours transportation Alberta",
     "Oasis Care Services",
   ],
   openGraph: {
@@ -28,14 +27,14 @@ export const metadata: Metadata = {
     siteName: "Oasis Care Services",
     title: "Oasis Care Services | Compassionate care and support",
     description:
-      "Compassionate support for children, adults and families through Children & Youth, Adults, Families, Respite Care and Transportation Services.",
+      "Compassionate support for children and youth through Children & Youth, Respite Care and Transportation Services across Alberta.",
     images: [{ url: "/brand/oasis-full.png", alt: "Oasis Care Services" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Oasis Care Services | Compassionate care and support",
     description:
-      "Compassionate support for children, adults and families through Children & Youth, Adults, Families, Respite Care and Transportation Services.",
+      "Compassionate support for children and youth through Children & Youth, Respite Care and Transportation Services across Alberta.",
     images: ["/brand/oasis-full.png"],
   },
   icons: {

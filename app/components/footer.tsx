@@ -25,8 +25,6 @@ export function Footer() {
         <div className="footer-column">
           <strong>Services</strong>
           <Link href="/services/children-youth">Children &amp; Youth</Link>
-          <Link href="/services/adults">Adults</Link>
-          <Link href="/services/families">Families</Link>
           <Link href="/respite-care">Respite Care</Link>
           <Link href="/transportation-services">Transportation Services</Link>
           <Link href="/admin">Admin dashboard</Link>

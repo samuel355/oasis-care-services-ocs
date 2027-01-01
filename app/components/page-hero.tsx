@@ -24,7 +24,7 @@ export function PageHero({
         {note && <p className="hero-note">{note}</p>}
       </div>
       <div className="hero-side-note">
-        <span>01—05</span>
+        <span>01—03</span>
         <span>Support, your way</span>
       </div>
     </section>

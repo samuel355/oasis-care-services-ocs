@@ -4,12 +4,9 @@ import { FormEvent, useState } from "react";
 
 const serviceChoices = [
   "Foster Care",
-  "Group Care",
-  "Family Support",
-  "Family Reunification",
+  "Children & Youth Group Care",
   "Respite Care",
-  "General Transportation",
-  "Supervised Transportation",
+  "Transportation Services",
   "Other",
 ];
 
@@ -128,8 +125,6 @@ export function EnquiryForm() {
       >
         <option value="">Choose one</option>
         <option>Children &amp; Youth</option>
-        <option>Adults</option>
-        <option>Families</option>
         <option>General Enquiry</option>
       </select>
       <fieldset className="service-fieldset">

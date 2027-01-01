@@ -7,10 +7,8 @@ export const metadata: Metadata = { title: "About us" };
 
 const whatWeDo = [
   ["Children & Youth", "Supportive care that recognises the experiences, needs and development of children and young people."],
-  ["Adults", "Personalised residential support that recognises individual abilities, promotes wellbeing and encourages meaningful everyday experiences."],
-  ["Families", "Support that recognises family relationships, caregiver responsibilities and the importance of a positive family environment."],
-  ["Respite Care", "Flexible, supportive care that provides positive experiences while giving families and caregivers time to rest and recharge."],
-  ["Transportation Services", "Safe, comfortable and coordinated transportation that helps individuals access important destinations and maintain meaningful connections."],
+  ["Respite Care", "Supportive temporary care for children and youth while caregivers rest or manage responsibilities."],
+  ["Transportation Services", "Coordinated transportation across Alberta for visits, connections, activities and community life."],
 ];
 
 export default async function AboutPage() {
@@ -19,8 +17,8 @@ export default async function AboutPage() {
   const story = Array.isArray(details.story)
     ? details.story.filter((item): item is string => typeof item === "string")
     : [
-      "Oasis Care Services offers five service categories: Children & Youth, Adults, Families, Respite Care and Transportation Services.",
-      "We work with people, families, guardians, and referring professionals to create support around safety, choice, culture, relationships, and participation.",
+      "Oasis Care Services offers three service categories: Children & Youth, Respite Care and Transportation Services.",
+      "We work with children, youth, families, guardians and referring professionals to create support around safety, choice, culture, relationships and participation.",
       "We believe a focused service model makes it easier to understand what we offer, make a referral, and take the next step with confidence.",
       ];
   const textValues = Array.isArray(details.valuesText)
@@ -74,7 +72,7 @@ export default async function AboutPage() {
         <div className="about-section-heading">
           <p className="eyebrow"><span />WHO WE ARE</p>
           <h2>Understanding People.<br /><em>Supporting Possibilities.</em></h2>
-          <p>Oasis Care Services is committed to providing compassionate and personalised support for children, adults and families. Meaningful care involves more than addressing everyday needs: it involves creating positive experiences, building trusting relationships and supporting individuals to develop confidence in their abilities.</p>
+          <p>Oasis Care Services is committed to providing compassionate and personalised support for children, youth and families. Meaningful care involves more than addressing everyday needs: it involves creating positive experiences, building trusting relationships and supporting individuals to develop confidence in their abilities.</p>
         </div>
         <div className="about-service-grid">
           {whatWeDo.map(([title, copy], index) => (

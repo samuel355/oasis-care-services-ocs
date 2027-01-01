@@ -9,21 +9,9 @@ export const metadata: Metadata = { title: "Careers" };
 const roles = [
   [
     "01",
-    "Health Care Aide",
-    "Part-time evening and weekend work supporting personal care, comfort, and daily routines for people who are aging, recovering, or living with disability.",
-    "A recognized Health Care Aide certificate is required.",
-  ],
-  [
-    "02",
-    "Child and Youth Care Worker",
-    "Support children and youth in group-care settings through safe routines, relationship-building, activities, and day-to-day encouragement.",
-    "A post-secondary Human Services diploma is required.",
-  ],
-  [
-    "03",
-    "Indigenous Support Worker",
-    "Help Indigenous clients and families connect with culturally responsive supports, practical resources, and community services.",
-    "A post-secondary Human Services diploma is required.",
+    "Casual Support Worker",
+    "Provide flexible, person-centred support for children and youth during routines, activities, transportation and community participation.",
+    "Experience supporting children or youth is an asset. Role details and requirements will be discussed during the hiring process.",
   ],
 ];
 

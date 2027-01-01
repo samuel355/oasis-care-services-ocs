@@ -11,8 +11,6 @@ const links = [
 
 const serviceGroups = [
   ["Children & Youth", "/services/children-youth"],
-  ["Adults", "/services/adults"],
-  ["Families", "/services/families"],
   ["Respite Care", "/respite-care"],
   ["Transportation Services", "/transportation-services"],
 ] as const;
@@ -59,7 +57,7 @@ export function Header() {
           ))}
           <div className="nav-dropdown">
             <button
-              className={`nav-dropdown-toggle${pathname.startsWith("/services") || pathname === "/group-care" || pathname === "/foster-care" || pathname === "/family-support" || pathname === "/family-reunification" || pathname === "/respite-care" || pathname === "/transportation-services" || pathname === "/supervised-transportation" ? " is-active" : ""}`}
+              className={`nav-dropdown-toggle${pathname.startsWith("/services") || pathname === "/group-care" || pathname === "/foster-care" || pathname === "/respite-care" || pathname === "/transportation-services" || pathname === "/supervised-transportation" ? " is-active" : ""}`}
               type="button"
               aria-haspopup="true"
             >
